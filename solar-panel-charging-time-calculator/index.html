@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Panel Charging Time Calculator — How Long to Charge a Battery? | DevTech Labs</title>
+<meta name="description" content="Calculate how long solar panels take to recharge a battery, with peak sun hours by US city and season, system losses included, formula and worked examples.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/solar-panel-charging-time-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solar Panel Charging Time Calculator">
+<meta property="og:description" content="Battery size, panel watts and peak sun hours in — charging days out, with a US peak-sun-hours table.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/solar-panel-charging-time-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solar Panel Charging Time Calculator | DevTech Labs">
+<meta name="twitter:description" content="How many days of sun to refill your battery? Free calculator with peak sun hours by city and season.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Solar Panel Charging Time Calculator","url":"https://power.devtechlabs.xyz/solar-panel-charging-time-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"DevTech Labs"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Solar panel charging time calculator","item":"https://power.devtechlabs.xyz/solar-panel-charging-time-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long does a 200W solar panel take to charge a 100Ah battery?","acceptedAnswer":{"@type":"Answer","text":"Replacing 50% of a 100Ah 12V battery means putting back 600Wh. A 200W panel at 5 peak sun hours and 75% system efficiency yields about 750Wh per day, so roughly 0.8 days of typical sun. In winter in a northern city the same job can take three days or more."}},
+{"@type":"Question","name":"What are peak sun hours?","acceptedAnswer":{"@type":"Answer","text":"Peak sun hours are the equivalent number of hours per day at full 1,000 W/m2 sunlight. Five peak sun hours on a 200W panel means about 1,000Wh before system losses, regardless of how many clock hours the sun was up. They vary strongly by location and season."}},
+{"@type":"Question","name":"Why is system efficiency only 70-80%?","acceptedAnswer":{"@type":"Answer","text":"Panel ratings are measured in lab conditions. Real systems lose energy to panel temperature, imperfect angle, dust, wiring, the charge controller and battery charging losses. A combined 70-80% planning factor is realistic for a well-installed small system; flat-mounted or partly shaded panels do worse."}},
+{"@type":"Question","name":"Does the last part of charging take longer?","acceptedAnswer":{"@type":"Answer","text":"For lead-acid yes: absorption charging tapers current as the battery nears full, so the final 10-20% is slow. LiFePO4 accepts charge at a steadier rate until nearly full. This calculator estimates energy replacement, so treat a full 0-100% lead-acid recharge as taking longer than the raw energy maths suggests."}},
+{"@type":"Question","name":"How many watts of panels do I need to recharge in one day?","acceptedAnswer":{"@type":"Answer","text":"Divide the watt-hours to replace by peak sun hours and system efficiency. Replacing 960Wh (80% of 100Ah 12V) at 4 peak sun hours and 75% efficiency needs about 320W of panels. The calculator shows this figure for your inputs."}},
+{"@type":"Question","name":"Can I charge a battery directly from a panel without a controller?","acceptedAnswer":{"@type":"Answer","text":"No. A charge controller protects the battery from overcharging and is required for any system beyond a tiny maintenance panel designed for that purpose. Follow the controller and battery manufacturer instructions."}}
+]}
+</script>
+<script src="/app.js" defer></script>
+<script src="solar.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M36 6 14 38h14l-4 20 24-34H33z" fill="currentColor"/></svg></span><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a>
+<a href="/battery-runtime-calculator/">Battery runtime</a>
+<a href="/solar-panel-charging-time-calculator/" aria-current="page">Solar charging</a>
+<a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero compact"><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> › Solar panel charging time calculator</p>
+<h1>Solar panel charging time calculator</h1>
+<p class="lede">How many days of sun to refill your battery? Panel watts, peak sun hours and realistic system losses — plus a city-by-season sun table below.</p>
+<p class="updated">Last updated 28 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+</div></div>
+
+<div class="wrap tool-shell">
+<div class="system-strip" data-system-strip style="margin:0 0 1rem">
+<strong>Your system</strong><div class="system-values" data-system-values></div>
+<div class="links"><a href="/battery-runtime-calculator/">Battery runtime →</a><a href="/inverter-size-calculator/">Inverter size →</a></div>
+</div>
+
+<div class="tool" id="calculator">
+<div class="tool-grid">
+<div>
+<h2 style="font-size:1.3rem">Battery, panels and sun</h2>
+<p class="small muted">Peak sun hours quick picks (typical values — see city table below):</p>
+<div class="presets" role="group" aria-label="Peak sun hour presets">
+<button type="button" class="chip" data-psh="2">Winter north · 2</button>
+<button type="button" class="chip" data-psh="3.5">Shoulder season · 3.5</button>
+<button type="button" class="chip" data-psh="5">Good summer day · 5</button>
+<button type="button" class="chip" data-psh="6.5">Desert summer · 6.5</button>
+</div>
+<div class="fields">
+<div class="field"><label for="ah">Battery capacity (Ah)</label><input id="ah" data-system="batteryAh" type="number" min="1" step="any" value="100" inputmode="decimal"></div>
+<div class="field"><label for="volts">Battery voltage (V)</label>
+<select id="volts" data-system="voltage"><option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option></select></div>
+<div class="field"><label for="recharge">Amount to recharge (%)</label><input id="recharge" type="number" min="1" max="100" step="1" value="50" inputmode="decimal"><span class="hint">E.g. 50% if you used half the battery. LiFePO4 cycled to 80% DoD → 80.</span></div>
+<div class="field"><label for="panel">Total panel watts (W)</label><input id="panel" data-system="panelW" type="number" min="1" step="any" value="200" inputmode="decimal"><span class="hint">Sum of all panel nameplate watts.</span></div>
+<div class="field"><label for="psh">Peak sun hours per day</label><input id="psh" type="number" min="0.1" step="0.1" value="5" inputmode="decimal"><span class="hint">From the table below, or PVWatts for your address.</span></div>
+<div class="field"><label for="efficiency">System efficiency (%)</label><input id="efficiency" type="number" min="30" max="100" step="1" value="75" inputmode="decimal"><span class="hint">70–80% is realistic; flat/shaded panels less.</span></div>
+</div>
+</div>
+<div class="result" aria-live="polite">
+<p class="label">Charging time</p>
+<p class="big" id="resultDays">0.8 days</p>
+<p class="sub" id="resultSub">of typical sun to replace 50% of this battery</p>
+<dl>
+<dt>Energy to replace</dt><dd id="energyWh">600 Wh</dd>
+<dt>Solar yield</dt><dd id="dailyWh">750 Wh/day</dd>
+<dt>Equivalent</dt><dd id="pshNeeded">4 peak sun hours</dd>
+<dt>Panels for 1-day refill</dt><dd id="panelOneDay">160 W</dd>
+</dl>
+<p class="note">Not sure the battery is big enough? Check <a href="/battery-runtime-calculator/" style="color:#f6c66b;font-weight:700">runtime at your load</a> — your battery size is already saved.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section><div class="wrap prose">
+<h2>How to use this calculator</h2>
+<ol class="tight">
+<li><strong>Battery size</strong> is total amp-hours at your system voltage (parallel batteries add amp-hours).</li>
+<li><strong>Amount to recharge</strong> is how much you actually used. If you cycle a LiFePO4 battery to 80% depth of discharge each night, you must replace 80% each day to break even.</li>
+<li><strong>Panel watts</strong> is the sum of nameplate ratings. Nameplate is a lab number; the efficiency factor brings it back to Earth.</li>
+<li><strong>Peak sun hours</strong> come from the table below for a quick estimate, or from <a href="https://pvwatts.nrel.gov/" rel="noopener">NREL PVWatts</a> for your exact location, tilt and orientation.</li>
+</ol>
+
+<h2>The formula</h2>
+<div class="formula">Days = (Ah × V × % to recharge) ÷ (panel W × peak sun hours × system efficiency)</div>
+<p>The numerator is the energy you must put back; the denominator is what your array realistically harvests in a day. If the result is above 1 and you discharge that much every night, the system slowly loses ground — you need more panels, a bigger battery buffer for cloudy stretches, or smaller loads.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1 — 200W panel, 100Ah battery, half used</h3>
+<p>Energy to replace: 100 × 12 × 50% = <strong>600Wh</strong>. Daily yield at 5 peak sun hours and 75% efficiency: 200 × 5 × 0.75 = <strong>750Wh/day</strong>. Charging time: 600 ÷ 750 = <strong>0.8 days</strong> — comfortably refilled by one good day.</p>
+<h3>Example 2 — bigger bank, deeper cycle</h3>
+<p>A 200Ah 12V LiFePO4 bank cycled to 80% needs 200 × 12 × 0.8 = <strong>1,920Wh</strong> back. With 400W of panels at 4 peak sun hours and 75% efficiency (1,200Wh/day), that is <strong>1.6 days</strong>. To refill in a single day at that sun level you would need about 640W of panels.</p>
+<h3>Example 3 — winter reality check</h3>
+<p>The same 100Ah battery at 50% (600Wh to replace) with 200W of panels in a Seattle winter — about 1.4 peak sun hours, 70% efficiency — yields only 196Wh/day. Refill takes about <strong>3.1 days</strong>. Season and latitude matter more than panel brand.</p>
+
+<h2>Peak sun hours by US city and season</h2>
+<p>Rounded typical estimates for a reasonably tilted, unshaded array, in the style of NREL PVWatts outputs. Treat them as planning figures, not measurements: your roof angle, shading and exact location move the real number, so confirm with <a href="https://pvwatts.nrel.gov/" rel="noopener">NREL PVWatts</a> before buying.</p>
+<div class="table-wrap"><table>
+<caption>Typical peak sun hours per day (estimates)</caption>
+<thead><tr><th>City</th><th>Winter</th><th>Spring</th><th>Summer</th><th>Autumn</th></tr></thead>
+<tbody>
+<tr><td>Phoenix, AZ</td><td>4.5</td><td>6.5</td><td>6.8</td><td>5.5</td></tr>
+<tr><td>Los Angeles, CA</td><td>3.8</td><td>5.8</td><td>6.5</td><td>4.8</td></tr>
+<tr><td>Denver, CO</td><td>3.5</td><td>5.5</td><td>6.2</td><td>4.6</td></tr>
+<tr><td>Dallas, TX</td><td>3.2</td><td>5.0</td><td>6.0</td><td>4.2</td></tr>
+<tr><td>Miami, FL</td><td>4.2</td><td>5.8</td><td>5.5</td><td>4.6</td></tr>
+<tr><td>Atlanta, GA</td><td>2.8</td><td>4.8</td><td>5.4</td><td>3.8</td></tr>
+<tr><td>New York, NY</td><td>2.2</td><td>4.4</td><td>5.2</td><td>3.2</td></tr>
+<tr><td>Chicago, IL</td><td>1.8</td><td>4.2</td><td>5.4</td><td>3.0</td></tr>
+<tr><td>Minneapolis, MN</td><td>2.0</td><td>4.6</td><td>5.6</td><td>3.0</td></tr>
+<tr><td>Seattle, WA</td><td>1.4</td><td>3.8</td><td>5.6</td><td>2.6</td></tr>
+</tbody></table></div>
+<p class="small muted">Source method: seasonal averages consistent with NREL PVWatts-style modelling for fixed-tilt arrays; values rounded to one decimal. Check <a href="https://pvwatts.nrel.gov/" rel="noopener">pvwatts.nrel.gov</a> for address-level figures.</p>
+
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Using daylight hours instead of peak sun hours.</strong> A 14-hour summer day might only contain 5–6 peak sun hours. This is the biggest overestimate in solar planning.</li>
+<li><strong>Assuming nameplate watts all day.</strong> Heat, angle and losses are why the 75% default exists. Flat-mounted RV panels in winter can do far worse.</li>
+<li><strong>Sizing for summer, camping in winter.</strong> Run the calculator with your worst month's sun, not your best.</li>
+<li><strong>Forgetting daytime loads.</strong> Energy your fridge eats at noon is energy that never reaches the battery. Net charging is yield minus daytime consumption.</li>
+<li><strong>Ignoring charge acceptance.</strong> A small lead-acid battery cannot absorb unlimited panel watts; the controller and battery charge-rate limits in the datasheets still apply.</li>
+</ul>
+
+<h2>Sources for the constants</h2>
+<ul class="tight">
+<li>Peak sun hours: seasonal planning estimates in the style of <a href="https://pvwatts.nrel.gov/" rel="noopener">NREL PVWatts</a> (US National Renewable Energy Laboratory); verify for your location there.</li>
+<li>System efficiency 70–80%: combined allowance for temperature, angle, soiling, wiring, controller and charging losses in small off-grid systems.</li>
+<li>Energy maths (Wh = Ah × V) is definitional; recharge percentages should match your depth-of-discharge planning from the <a href="/battery-runtime-calculator/">battery runtime calculator</a>.</li>
+</ul>
+
+<div class="callout"><strong>Safety disclaimer:</strong> this is a planning estimate only. Always use a suitable charge controller, follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation. Solar panels produce power whenever light falls on them — treat wiring as live.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How long does a 200W solar panel take to charge a 100Ah battery?</summary><p>Replacing 50% of a 100Ah 12V battery means putting back 600Wh. A 200W panel at 5 peak sun hours and 75% system efficiency yields about 750Wh per day, so roughly 0.8 days of typical sun. In winter in a northern city the same job can take three days or more.</p></details>
+<details><summary>What are peak sun hours?</summary><p>Peak sun hours are the equivalent number of hours per day at full 1,000 W/m² sunlight. Five peak sun hours on a 200W panel means about 1,000Wh before system losses, regardless of how many clock hours the sun was up. They vary strongly by location and season.</p></details>
+<details><summary>Why is system efficiency only 70–80%?</summary><p>Panel ratings are measured in lab conditions. Real systems lose energy to panel temperature, imperfect angle, dust, wiring, the charge controller and battery charging losses. A combined 70–80% planning factor is realistic for a well-installed small system; flat-mounted or partly shaded panels do worse.</p></details>
+<details><summary>Does the last part of charging take longer?</summary><p>For lead-acid yes: absorption charging tapers current as the battery nears full, so the final 10–20% is slow. LiFePO4 accepts charge at a steadier rate until nearly full. This calculator estimates energy replacement, so treat a full 0–100% lead-acid recharge as taking longer than the raw energy maths suggests.</p></details>
+<details><summary>How many watts of panels do I need to recharge in one day?</summary><p>Divide the watt-hours to replace by peak sun hours and system efficiency. Replacing 960Wh (80% of 100Ah 12V) at 4 peak sun hours and 75% efficiency needs about 320W of panels. The calculator shows this figure for your inputs.</p></details>
+<details><summary>Can I charge a battery directly from a panel without a controller?</summary><p>No. A charge controller protects the battery from overcharging and is required for any system beyond a tiny maintenance panel designed for that purpose. Follow the controller and battery manufacturer instructions.</p></details>
+
+<p style="margin-top:2rem"><a class="btn btn-amber" href="/inverter-size-calculator/">Next: size the inverter for your loads →</a></p>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
+</div></footer>
+</body>
+</html>

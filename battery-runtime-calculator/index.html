@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Runtime Calculator — How Long Will a 100Ah Battery Last? | DevTech Labs</title>
+<meta name="description" content="Calculate how long a 100Ah (or any) battery will run your load. LiFePO4, AGM and flooded presets with depth of discharge, inverter efficiency and optional Peukert correction.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/battery-runtime-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Battery Runtime Calculator — How Long Will a 100Ah Battery Last?">
+<meta property="og:description" content="Usable watt-hours and runtime by chemistry, load and inverter efficiency — with formula, worked examples and a reference table.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/battery-runtime-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Battery Runtime Calculator | DevTech Labs">
+<meta name="twitter:description" content="How long will your battery run your fridge, CPAP, TV or lights? Free calculator with honest depth-of-discharge defaults.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Battery Runtime Calculator","url":"https://power.devtechlabs.xyz/battery-runtime-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"DevTech Labs"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Battery runtime calculator","item":"https://power.devtechlabs.xyz/battery-runtime-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long will a 100Ah 12V battery run a fridge?","acceptedAnswer":{"@type":"Answer","text":"A typical 12V compressor fridge averages roughly 40-60W over a day once cycling is included. On a 100Ah 12V LiFePO4 battery (about 864 usable Wh through an inverter, more on direct DC) that is roughly 14-21 hours. On a 100Ah AGM limited to 50% depth of discharge (about 540 usable Wh) expect roughly 9-13 hours. Measure your fridge's daily watt-hours for a better estimate."}},
+{"@type":"Question","name":"How long will a 100Ah battery run a CPAP?","acceptedAnswer":{"@type":"Answer","text":"Many CPAP machines draw about 30-60W without heated humidification, and considerably more with it. At 40W, a 100Ah 12V LiFePO4 battery gives about 21.6 hours through a 90% efficient inverter — several nights. Check your machine's label and prefer a manufacturer DC adapter where available, since it avoids inverter losses."}},
+{"@type":"Question","name":"Why can't I use 100% of my battery's amp-hours?","acceptedAnswer":{"@type":"Answer","text":"Deep discharge shortens battery life, especially for lead-acid. Planning defaults here are 80% depth of discharge for LiFePO4 and 50% for AGM and flooded lead-acid. Your battery manufacturer's datasheet is the authority for your specific model."}},
+{"@type":"Question","name":"What is the Peukert effect?","acceptedAnswer":{"@type":"Answer","text":"Lead-acid batteries deliver less total capacity when discharged quickly. A battery rated 100Ah at the 20-hour rate gives noticeably fewer amp-hours at high current. The optional Peukert correction on this page models that with an exponent around 1.15-1.25 for many lead-acid batteries. LiFePO4 is barely affected, so the correction is hidden for lithium."}},
+{"@type":"Question","name":"Does inverter efficiency really matter?","acceptedAnswer":{"@type":"Answer","text":"Yes. A 90% efficient inverter turns 10% of your stored energy into heat, and many inverters also draw 5-25W just being switched on. For small DC loads, running directly from 12V can stretch runtime noticeably."}},
+{"@type":"Question","name":"How do I convert amp-hours to watt-hours?","acceptedAnswer":{"@type":"Answer","text":"Multiply amp-hours by volts: 100Ah x 12V = 1,200Wh nominal. Then apply depth of discharge and inverter efficiency to get usable watt-hours — for LiFePO4 at 80% and 90% efficiency, about 864Wh."}}
+]}
+</script>
+<script src="/app.js" defer></script>
+<script src="battery.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M36 6 14 38h14l-4 20 24-34H33z" fill="currentColor"/></svg></span><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a>
+<a href="/battery-runtime-calculator/" aria-current="page">Battery runtime</a>
+<a href="/solar-panel-charging-time-calculator/">Solar charging</a>
+<a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero compact"><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> › Battery runtime calculator</p>
+<h1>Battery runtime calculator: how long will a 100Ah battery last?</h1>
+<p class="lede">Enter your battery and load. Chemistry presets apply honest depth-of-discharge limits, so the answer is usable runtime — not the flattering nameplate number.</p>
+<p class="updated">Last updated 28 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+</div></div>
+
+<div class="wrap tool-shell">
+<div class="system-strip" data-system-strip style="margin:0 0 1rem">
+<strong>Your system</strong><div class="system-values" data-system-values></div>
+<div class="links"><a href="/solar-panel-charging-time-calculator/">Solar charging →</a><a href="/inverter-size-calculator/">Inverter size →</a></div>
+</div>
+
+<div class="tool" id="calculator">
+<div class="tool-grid">
+<div>
+<h2 style="font-size:1.3rem">Your battery and load</h2>
+<p class="small muted">Quick appliance presets (typical average draw — check your label):</p>
+<div class="presets" role="group" aria-label="Appliance presets">
+<button type="button" class="chip" data-preset-watts="50">Fridge · 50W avg</button>
+<button type="button" class="chip" data-preset-watts="40">CPAP · 40W</button>
+<button type="button" class="chip" data-preset-watts="110">TV · 110W</button>
+<button type="button" class="chip" data-preset-watts="60">Fan · 60W</button>
+<button type="button" class="chip" data-preset-watts="40">LED lights · 40W</button>
+<button type="button" class="chip" data-preset-watts="90">Laptop · 90W</button>
+</div>
+<div class="fields">
+<div class="field"><label for="ah">Battery capacity (Ah)</label><input id="ah" data-system="batteryAh" type="number" min="1" step="any" value="100" inputmode="decimal"><span class="hint">From the battery label, e.g. 100Ah.</span></div>
+<div class="field"><label for="volts">Battery voltage (V)</label>
+<select id="volts" data-system="voltage"><option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option></select>
+<span class="hint">Nominal system voltage.</span></div>
+<div class="field"><label for="chemistry">Battery chemistry</label>
+<select id="chemistry"><option value="lifepo4" selected>LiFePO4 (lithium)</option><option value="agm">AGM lead-acid</option><option value="flooded">Flooded lead-acid</option></select>
+<span class="hint">Sets the depth-of-discharge default.</span></div>
+<div class="field"><label for="load">Load (watts)</label><input id="load" data-system="loadW" type="number" min="1" step="any" value="100" inputmode="decimal"><span class="hint">Average watts, not peak. Not sure? <a href="/inverter-size-calculator/">Add up appliances</a>.</span></div>
+<div class="field"><label for="dod">Depth of discharge (%)</label><input id="dod" type="number" min="5" max="100" step="1" value="80" inputmode="decimal"><span class="hint">80% LiFePO4 · 50% lead-acid defaults.</span></div>
+<div class="field"><label for="efficiency">Inverter efficiency (%)</label><input id="efficiency" type="number" min="50" max="100" step="1" value="90" inputmode="decimal"><span class="hint">Use 100% for direct DC loads.</span></div>
+<div class="field full" id="peukertField" style="display:none">
+<label><input id="peukertToggle" type="checkbox" style="width:auto;min-height:auto"> Apply Peukert correction (lead-acid, high current)</label>
+<label for="peukert">Peukert exponent</label>
+<input id="peukert" type="number" min="1.01" max="1.6" step="0.01" value="1.2" inputmode="decimal">
+<span class="hint">Typical range 1.15–1.25 for many lead-acid batteries; check the datasheet. Capacity is assumed rated at the 20-hour rate.</span></div>
+</div>
+</div>
+<div class="result" aria-live="polite">
+<p class="label">Estimated runtime</p>
+<p class="big" id="resultHours">8.6 hours</p>
+<p class="sub" id="resultSub">of continuous runtime at 100 W</p>
+<dl>
+<dt>Usable energy</dt><dd id="usableWh">864 Wh</dd>
+<dt>Nominal energy</dt><dd id="nominalWh">1,200 Wh</dd>
+<dt>Battery current draw</dt><dd id="dcCurrent">9.3 A</dd>
+<dt>That is</dt><dd id="perDay">0.36 days</dd>
+</dl>
+<p class="note">Next step: can your panels refill this? Open the <a href="/solar-panel-charging-time-calculator/" style="color:#f6c66b;font-weight:700">solar charging calculator</a> — your battery size is already saved.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section><div class="wrap prose">
+<h2>How to use this calculator</h2>
+<ol class="tight">
+<li><strong>Capacity and voltage</strong> come straight off the battery label. Two 100Ah 12V batteries in parallel are 200Ah at 12V; in series they are 100Ah at 24V. Either way the watt-hours double.</li>
+<li><strong>Chemistry</strong> sets how much of that capacity you should plan to use: 80% for LiFePO4, 50% for AGM and flooded lead-acid. You can override it, but read the common-mistakes section first.</li>
+<li><strong>Load</strong> is average watts. A fridge that draws 90W while its compressor runs but cycles half the time averages about 45W. If you only know amps, watts = amps × volts.</li>
+<li><strong>Inverter efficiency</strong> is typically 85–92% for a decent pure-sine inverter at moderate load. Running a load directly from DC? Set 100%.</li>
+</ol>
+
+<h2>The formula</h2>
+<div class="formula">Runtime (hours) = Ah × V × depth of discharge × inverter efficiency ÷ load (W)</div>
+<p>With the optional Peukert correction for lead-acid, full-discharge time is instead <em>t = 20 × (Ah ÷ (I × 20))<sup>k</sup></em>, where <em>I</em> is the DC current draw and <em>k</em> the Peukert exponent, and runtime is that time multiplied by depth of discharge. The correction matters most at high current: it is why a lead-acid bank that happily runs lights all weekend can sag quickly under a microwave.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1 — 100Ah LiFePO4 running a 100W load</h3>
+<p>100Ah × 12V = 1,200Wh nominal. At 80% depth of discharge and 90% inverter efficiency: 1,200 × 0.8 × 0.9 = <strong>864 usable Wh</strong>. At 100W that is 864 ÷ 100 = <strong>8.6 hours</strong>, drawing about 9.3A from the battery.</p>
+<h3>Example 2 — the same battery as AGM</h3>
+<p>A 100Ah AGM limited to 50% depth of discharge gives 1,200 × 0.5 × 0.9 = <strong>540 usable Wh</strong>, or <strong>5.4 hours</strong> at 100W. Same label, roughly 40% less usable runtime — the single most common sizing surprise.</p>
+<h3>Example 3 — a fridge overnight</h3>
+<p>A 12V compressor fridge averaging 50W over 12 hours needs 600Wh. The LiFePO4 battery above (864 usable Wh) covers the night with margin; the AGM (540 usable Wh) does not quite. That is the comparison to make before buying, not amp-hours alone.</p>
+
+<h2>Reference table: 100Ah 12V runtime by load</h2>
+<p>Generated from the formula above at 90% inverter efficiency. LiFePO4 at 80% depth of discharge (864 usable Wh) versus AGM at 50% (540 usable Wh).</p>
+<div class="table-wrap"><table>
+<caption>Continuous runtime for a 100Ah 12V battery</caption>
+<thead><tr><th>Load</th><th>LiFePO4 (80% DoD)</th><th>AGM (50% DoD)</th><th>Typical load</th></tr></thead>
+<tbody>
+<tr><td>10W</td><td>86.4 hours</td><td>54 hours</td><td>Phone charging, router</td></tr>
+<tr><td>25W</td><td>34.6 hours</td><td>21.6 hours</td><td>A few LED lights</td></tr>
+<tr><td>50W</td><td>17.3 hours</td><td>10.8 hours</td><td>Fridge (average), CPAP</td></tr>
+<tr><td>100W</td><td>8.6 hours</td><td>5.4 hours</td><td>TV + lights</td></tr>
+<tr><td>150W</td><td>5.8 hours</td><td>3.6 hours</td><td>Laptop, fan, lights</td></tr>
+<tr><td>200W</td><td>4.3 hours</td><td>2.7 hours</td><td>Small entertainment setup</td></tr>
+<tr><td>300W</td><td>2.9 hours</td><td>1.8 hours</td><td>Blender, tools (intermittent)</td></tr>
+<tr><td>500W</td><td>1.7 hours</td><td>1.1 hours</td><td>Heater on low — briefly</td></tr>
+</tbody></table></div>
+<p class="small muted">Electric heating and air conditioning drain any single 100Ah battery quickly; they need a much larger bank and usually a different plan altogether.</p>
+
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Planning to use 100% of a lead-acid battery.</strong> Repeated deep discharge destroys cycle life. The 50% default exists for a reason.</li>
+<li><strong>Using peak watts instead of average watts</strong> for cycling loads like fridges — or the reverse, forgetting motor surge entirely when sizing the inverter. Use the <a href="/inverter-size-calculator/">inverter calculator</a> for surge.</li>
+<li><strong>Forgetting the inverter's own idle draw.</strong> 10W of idle consumption is 240Wh a day — over a quarter of a 100Ah LiFePO4's usable energy.</li>
+<li><strong>Ignoring temperature.</strong> Cold batteries deliver less, and LiFePO4 should not be charged below freezing unless the manufacturer explicitly allows it (many have low-temperature cut-off).</li>
+<li><strong>Comparing amp-hours across voltages.</strong> 100Ah at 24V stores twice the energy of 100Ah at 12V. Compare watt-hours.</li>
+</ul>
+
+<h2>Sources for the constants</h2>
+<ul class="tight">
+<li>Depth-of-discharge planning defaults (80% LiFePO4, 50% lead-acid) reflect common manufacturer cycle-life guidance; your battery's datasheet overrides them.</li>
+<li>Peukert exponent range 1.15–1.25 is the commonly published range for flooded/AGM lead-acid; the 20-hour rating basis is the standard C20 convention.</li>
+<li>Inverter efficiency 90% is a mid-range planning value; check your inverter's spec at your typical load, not only its peak figure.</li>
+</ul>
+
+<div class="callout"><strong>Safety disclaimer:</strong> this is a planning estimate only. Real runtime varies with temperature, age, cable losses and appliance behaviour. Follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation. Never short-circuit a battery bank; fuse appropriately.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How long will a 100Ah 12V battery run a fridge?</summary><p>A typical 12V compressor fridge averages roughly 40–60W over a day once cycling is included. On a 100Ah 12V LiFePO4 battery (about 864 usable Wh through an inverter, more on direct DC) that is roughly 14–21 hours. On a 100Ah AGM limited to 50% depth of discharge (about 540 usable Wh) expect roughly 9–13 hours. Measure your fridge's daily watt-hours for a better estimate.</p></details>
+<details><summary>How long will a 100Ah battery run a CPAP?</summary><p>Many CPAP machines draw about 30–60W without heated humidification, and considerably more with it. At 40W, a 100Ah 12V LiFePO4 battery gives about 21.6 hours through a 90% efficient inverter — several nights. Check your machine's label and prefer a manufacturer DC adapter where available, since it avoids inverter losses.</p></details>
+<details><summary>Why can't I use 100% of my battery's amp-hours?</summary><p>Deep discharge shortens battery life, especially for lead-acid. Planning defaults here are 80% depth of discharge for LiFePO4 and 50% for AGM and flooded lead-acid. Your battery manufacturer's datasheet is the authority for your specific model.</p></details>
+<details><summary>What is the Peukert effect?</summary><p>Lead-acid batteries deliver less total capacity when discharged quickly. A battery rated 100Ah at the 20-hour rate gives noticeably fewer amp-hours at high current. The optional Peukert correction on this page models that with an exponent around 1.15–1.25 for many lead-acid batteries. LiFePO4 is barely affected, so the correction is hidden for lithium.</p></details>
+<details><summary>Does inverter efficiency really matter?</summary><p>Yes. A 90% efficient inverter turns 10% of your stored energy into heat, and many inverters also draw 5–25W just being switched on. For small DC loads, running directly from 12V can stretch runtime noticeably.</p></details>
+<details><summary>How do I convert amp-hours to watt-hours?</summary><p>Multiply amp-hours by volts: 100Ah × 12V = 1,200Wh nominal. Then apply depth of discharge and inverter efficiency to get usable watt-hours — for LiFePO4 at 80% and 90% efficiency, about 864Wh.</p></details>
+
+<p style="margin-top:2rem"><a class="btn btn-amber" href="/solar-panel-charging-time-calculator/">Next: how fast do panels recharge it? →</a></p>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverter Size Calculator — What Size Inverter Do I Need? | DevTech Labs</title>
+<meta name="description" content="Add your appliances with surge watts, set a safety margin, and get a recommended inverter size plus battery current draw at 12V, 24V and 48V.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/inverter-size-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inverter Size Calculator — What Size Inverter Do I Need?">
+<meta property="og:description" content="Appliance list with surge handling, safety margin and battery current draw at 12/24/48V.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/inverter-size-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Inverter Size Calculator | DevTech Labs">
+<meta name="twitter:description" content="Build your appliance list and get a recommended inverter size with surge and current draw.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Inverter Size Calculator","url":"https://power.devtechlabs.xyz/inverter-size-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"DevTech Labs"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Inverter size calculator","item":"https://power.devtechlabs.xyz/inverter-size-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What size inverter do I need for a fridge, TV and lights?","acceptedAnswer":{"@type":"Answer","text":"A typical small setup — fridge 90W, TV 110W, LED lights 40W, laptop 90W — runs at 330W with a fridge-start surge taking the peak to about 690W. With a 25% safety margin that points to a 500W continuous inverter whose surge rating is at least about 700W."}},
+{"@type":"Question","name":"What is surge wattage and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"Motors and compressors draw several times their running watts for a fraction of a second when starting. If the inverter's surge rating is below that peak it may trip or fail to start the appliance, even if the continuous rating looks big enough."}},
+{"@type":"Question","name":"How much safety margin should I add?","acceptedAnswer":{"@type":"Answer","text":"20-30% above your simultaneous running load is a sensible planning margin. It covers measurement error, hot days, ageing appliances and the load you forgot. Much more than that wastes money and increases idle consumption."}},
+{"@type":"Question","name":"Why does battery voltage matter for a big inverter?","acceptedAnswer":{"@type":"Answer","text":"Current rises as voltage falls. A 2,000W load draws about 185A from a 12V battery through a 90% efficient inverter, but only about 46A at 48V. High current means thicker cables, bigger fuses and more voltage sag, which is why large systems move to 24V or 48V."}},
+{"@type":"Question","name":"Can I run a microwave on a 1,000W inverter?","acceptedAnswer":{"@type":"Answer","text":"Usually not. A microwave sold as 1,000W cooking power typically draws about 1,500W from the supply. Size for the input watts on the label, add your other simultaneous loads and a margin — most RV microwave setups land on a 2,000-3,000W inverter."}},
+{"@type":"Question","name":"Pure sine wave or modified sine wave?","acceptedAnswer":{"@type":"Answer","text":"Pure sine wave is the safe default for modern electronics, motor loads, CPAP machines and anything with a charger or control board. Modified sine wave can cause buzzing, overheating or refusal to run. Check each appliance manufacturer's requirements."}}
+]}
+</script>
+<script src="/app.js" defer></script>
+<script src="inverter.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M36 6 14 38h14l-4 20 24-34H33z" fill="currentColor"/></svg></span><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a>
+<a href="/battery-runtime-calculator/">Battery runtime</a>
+<a href="/solar-panel-charging-time-calculator/">Solar charging</a>
+<a href="/inverter-size-calculator/" aria-current="page">Inverter size</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero compact"><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> › Inverter size calculator</p>
+<h1>Inverter size calculator: what size inverter do you need?</h1>
+<p class="lede">List what runs at the same time, include motor surge, add a safety margin — get a standard inverter size and the battery current it implies.</p>
+<p class="updated">Last updated 28 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+</div></div>
+
+<div class="wrap tool-shell">
+<div class="system-strip" data-system-strip style="margin:0 0 1rem">
+<strong>Your system</strong><div class="system-values" data-system-values></div>
+<div class="links"><a href="/battery-runtime-calculator/">Battery runtime →</a><a href="/solar-panel-charging-time-calculator/">Solar charging →</a></div>
+</div>
+
+<div class="tool" id="calculator">
+<div class="tool-grid">
+<div>
+<h2 style="font-size:1.3rem">Appliances running at the same time</h2>
+<p class="small muted">Tap to add a preset, then edit the watts to match your labels. Surge = starting watts for motors/compressors.</p>
+<div class="presets" id="presets" role="group" aria-label="Appliance presets"></div>
+<div id="applianceList"></div>
+<button type="button" class="add-btn" id="addRow">+ Add appliance</button>
+<div class="fields" style="margin-top:1.2rem">
+<div class="field"><label for="margin">Safety margin: <output id="marginOut" for="margin">25%</output></label>
+<input id="margin" type="range" min="0" max="60" step="5" value="25">
+<span class="hint">20–30% is a sensible planning margin.</span></div>
+<div class="field"><label for="efficiency">Inverter efficiency (%)</label>
+<input id="efficiency" type="number" min="50" max="100" step="1" value="90" inputmode="decimal">
+<span class="hint">Used for battery current draw.</span></div>
+</div>
+</div>
+<div class="result" aria-live="polite">
+<p class="label">Recommended inverter</p>
+<p class="big" id="resultSize">500 W inverter</p>
+<p class="sub" id="resultSub">continuous rating, with surge rating of at least 690 W</p>
+<dl>
+<dt>Running total</dt><dd id="runningW">330 W</dd>
+<dt>Peak surge (one motor starts)</dt><dd id="peakSurgeW">690 W</dd>
+<dt>Running + margin</dt><dd id="targetW">413 W</dd>
+<dt>Current at 12V (load / full)</dt><dd id="amps12">30.6 A / 46.3 A</dd>
+<dt>Current at 24V (load / full)</dt><dd id="amps24">15.3 A / 23.1 A</dd>
+<dt>Current at 48V (load / full)</dt><dd id="amps48">7.6 A / 11.6 A</dd>
+</dl>
+<p class="note">Your running total is saved as your system load — open the <a href="/battery-runtime-calculator/" style="color:#f6c66b;font-weight:700">battery runtime calculator</a> to see how long it runs.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section><div class="wrap prose">
+<h2>How to use this calculator</h2>
+<ol class="tight">
+<li><strong>List only what runs simultaneously.</strong> An inverter must cover the worst realistic moment, not every appliance you own added together — but be honest about that moment (kettle plus microwave plus fridge starting is a classic trip).</li>
+<li><strong>Watts from the label.</strong> Use input watts, not marketing watts. A "1,000W" microwave typically draws about 1,500W. If the label gives amps, watts ≈ amps × volts.</li>
+<li><strong>Surge watts for anything with a motor</strong> — fridge, pump, fan, power tool, air conditioner. If unknown, 3–5× running watts is a common planning range for small compressor/motor loads; the appliance or inverter manufacturer figures override any rule of thumb.</li>
+<li><strong>Margin 20–30%</strong>, then round up to a standard size. Check the chosen model's surge rating against the peak figure, not just its continuous rating.</li>
+</ol>
+
+<h2>The formula</h2>
+<div class="formula">Recommended continuous W = Σ (watts × qty) × (1 + margin), rounded up to a standard size</div>
+<p>Peak surge here assumes one motor starts while everything else is already running: running total plus the largest single (surge − running) extra. Battery current is watts ÷ (volts × efficiency) — the reason big inverters and 12V batteries are an awkward pairing.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1 — van weekend setup</h3>
+<p>Fridge 90W (450W surge) + LED lights 40W + TV 110W + laptop 90W = <strong>330W running</strong>. Peak when the fridge starts: 330 + (450 − 90) = <strong>690W</strong>. With a 25% margin the target is 413W, so a <strong>500W continuous inverter</strong> with at least ~700W surge rating fits. Battery draw at your load is about 30.6A at 12V.</p>
+<h3>Example 2 — adding a microwave changes everything</h3>
+<p>Microwave 1,500W input + fridge 90W (450W surge) + lights 40W = <strong>1,630W running</strong>, peak about 1,990W. A 25% margin gives a 2,038W target → a <strong>2,500W inverter</strong>. At 12V that load pulls roughly 151A — thick cables, serious fusing, and a strong argument for a 24V system (about 75A) instead.</p>
+<h3>Example 3 — small cabin, no big appliances</h3>
+<p>Lights 40W + fan 60W (150W surge) + laptop 90W + TV 110W = <strong>300W running</strong>, peak 390W. With a 25% margin the target is 375W, which rounds up to a <strong>500W inverter</strong> — the headroom also covers the appliance you will inevitably add later.</p>
+
+<h2>Reference table: standard sizes and battery current</h2>
+<p>Current at full continuous load through a 90% efficient inverter, from amps = watts ÷ (volts × 0.9). Cable and fuse sizing must follow the inverter manual and local code — this table only shows why voltage choice matters.</p>
+<div class="table-wrap"><table>
+<caption>Battery current draw at full inverter load (90% efficiency)</caption>
+<thead><tr><th>Inverter size</th><th>At 12V</th><th>At 24V</th><th>At 48V</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>300W</td><td>27.8A</td><td>13.9A</td><td>6.9A</td><td>Laptop, lights, TV</td></tr>
+<tr><td>500W</td><td>46.3A</td><td>23.1A</td><td>11.6A</td><td>Small van/cabin setup</td></tr>
+<tr><td>1,000W</td><td>92.6A</td><td>46.3A</td><td>23.1A</td><td>Tools, small appliances</td></tr>
+<tr><td>1,500W</td><td>138.9A</td><td>69.4A</td><td>34.7A</td><td>Coffee maker, larger loads</td></tr>
+<tr><td>2,000W</td><td>185.2A</td><td>92.6A</td><td>46.3A</td><td>Microwave-class loads</td></tr>
+<tr><td>3,000W</td><td>277.8A</td><td>138.9A</td><td>69.4A</td><td>Whole-RV / home backup</td></tr>
+</tbody></table></div>
+
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Sizing on running watts alone</strong> and discovering the fridge won't start. Always compare surge rating to peak surge.</li>
+<li><strong>Trusting cooking/output watts</strong> on microwaves and similar appliances instead of input watts on the rating label.</li>
+<li><strong>Buying far too big "just in case".</strong> Oversized inverters cost more, idle at higher wattage, and drain the battery doing nothing. Size for the real simultaneous load plus margin.</li>
+<li><strong>Pairing a 3,000W inverter with a single small 12V battery.</strong> The battery and cables cannot safely deliver ~278A; voltage sag will trip the inverter long before the maths does.</li>
+<li><strong>Forgetting idle consumption</strong> in the daily energy budget — check it in the <a href="/battery-runtime-calculator/">battery runtime calculator</a> by adding it to your average load.</li>
+</ul>
+
+<h2>Sources for the constants</h2>
+<ul class="tight">
+<li>Standard sizes (300W–12,000W steps) reflect common inverter product ranges; availability varies by manufacturer.</li>
+<li>Surge planning range of 3–5× running watts for small motor/compressor loads is a widely used rule of thumb — manufacturer starting-current data overrides it.</li>
+<li>Efficiency 90% is a mid-range planning value; use your inverter's published efficiency at your typical load.</li>
+</ul>
+
+<div class="callout"><strong>Safety disclaimer:</strong> this is a planning estimate only. High-current DC wiring can start fires if undersized or poorly fused. Follow the inverter and battery manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>What size inverter do I need for a fridge, TV and lights?</summary><p>A typical small setup — fridge 90W, TV 110W, LED lights 40W, laptop 90W — runs at 330W with a fridge-start surge taking the peak to about 690W. With a 25% safety margin that points to a 500W continuous inverter whose surge rating is at least about 700W.</p></details>
+<details><summary>What is surge wattage and why does it matter?</summary><p>Motors and compressors draw several times their running watts for a fraction of a second when starting. If the inverter's surge rating is below that peak it may trip or fail to start the appliance, even if the continuous rating looks big enough.</p></details>
+<details><summary>How much safety margin should I add?</summary><p>20–30% above your simultaneous running load is a sensible planning margin. It covers measurement error, hot days, ageing appliances and the load you forgot. Much more than that wastes money and increases idle consumption.</p></details>
+<details><summary>Why does battery voltage matter for a big inverter?</summary><p>Current rises as voltage falls. A 2,000W load draws about 185A from a 12V battery through a 90% efficient inverter, but only about 46A at 48V. High current means thicker cables, bigger fuses and more voltage sag, which is why large systems move to 24V or 48V.</p></details>
+<details><summary>Can I run a microwave on a 1,000W inverter?</summary><p>Usually not. A microwave sold as 1,000W cooking power typically draws about 1,500W from the supply. Size for the input watts on the label, add your other simultaneous loads and a margin — most RV microwave setups land on a 2,000–3,000W inverter.</p></details>
+<details><summary>Pure sine wave or modified sine wave?</summary><p>Pure sine wave is the safe default for modern electronics, motor loads, CPAP machines and anything with a charger or control board. Modified sine wave can cause buzzing, overheating or refusal to run. Check each appliance manufacturer's requirements.</p></details>
+
+<p style="margin-top:2rem"><a class="btn btn-amber" href="/battery-runtime-calculator/">Next: how long will the battery run this load? →</a></p>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
+</div></footer>
+</body>
+</html>

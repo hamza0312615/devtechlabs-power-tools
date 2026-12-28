@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off-Grid Power Calculators — Battery, Solar &amp; Inverter Sizing | DevTech Labs</title>
+<meta name="description" content="Free connected calculators for RV, van, cabin and home-backup power: how long a battery lasts, how fast solar recharges it, and what inverter size you need.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Off-Grid Power Calculators — Battery, Solar &amp; Inverter Sizing">
+<meta property="og:description" content="One connected system planner: battery runtime, solar charging time and inverter size, sharing your numbers across tools.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Off-Grid Power Calculators | DevTech Labs">
+<meta name="twitter:description" content="Size your battery, panels and inverter as one system — free, no signup, data stays in your browser.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DevTech Labs Power Calculators","url":"https://power.devtechlabs.xyz/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"DevTech Labs"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long will a 100Ah battery last?","acceptedAnswer":{"@type":"Answer","text":"It depends on voltage, chemistry and load. A 100Ah 12V LiFePO4 battery used to 80% depth of discharge through a 90% efficient inverter gives about 864 usable watt-hours: roughly 8.6 hours at 100W, or 17.3 hours at 50W. Use the battery runtime calculator for your exact load."}},
+{"@type":"Question","name":"Do these calculators store my data?","acceptedAnswer":{"@type":"Answer","text":"Your system numbers are saved only in your own browser using localStorage, so the three tools can pre-fill each other. Nothing is uploaded to a server, and there is no account or signup."}},
+{"@type":"Question","name":"Are the results exact?","acceptedAnswer":{"@type":"Answer","text":"No. They are planning estimates based on the formulas shown on each page. Real runtime varies with temperature, battery age, cable losses and how your appliances actually cycle. Always follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation."}},
+{"@type":"Question","name":"Which tool should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with the inverter size calculator to add up what you want to run. That load then pre-fills the battery runtime calculator, and your battery size pre-fills the solar charging time calculator."}}
+]}
+</script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M36 6 14 38h14l-4 20 24-34H33z" fill="currentColor"/></svg></span><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/" aria-current="page">Home</a>
+<a href="/battery-runtime-calculator/">Battery runtime</a>
+<a href="/solar-panel-charging-time-calculator/">Solar charging</a>
+<a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero"><div class="wrap reveal">
+<span class="eyebrow">Free · No signup · Data stays in your browser</span>
+<h1>Size your off-grid power system as one system.</h1>
+<p class="lede">Most calculators answer one question and forget your numbers. These three share them: add up your appliances, see how long your battery runs them, then check how fast your panels refill it — for an RV, van, cabin, boat or home backup.</p>
+<div class="hero-actions">
+<a class="btn btn-amber" href="/battery-runtime-calculator/">How long will my battery last?</a>
+<a class="btn btn-ghost" href="/inverter-size-calculator/">Start with my appliances</a>
+</div>
+<div class="trust-row"><span><b>3</b> connected tools</span><span><b>Formulas shown</b> on every page</span><span><b>Conservative</b> defaults</span><span>Updated <b>28 Dec 2026</b></span></div>
+</div></div>
+
+<div class="wrap"><div class="system-strip" data-system-strip>
+<strong>Your system</strong>
+<div class="system-values" data-system-values></div>
+<div class="links"><a href="/battery-runtime-calculator/">Battery</a><a href="/solar-panel-charging-time-calculator/">Solar</a><a href="/inverter-size-calculator/">Inverter</a></div>
+</div>
+<p class="small muted" style="margin-top:.6rem">Saved only in this browser (localStorage) so the tools pre-fill each other. Nothing is uploaded. <button type="button" class="chip" data-system-clear>Reset saved system</button></p>
+</div>
+
+<section><div class="wrap">
+<p class="kicker">The three tools</p>
+<h2>One question each, one shared system</h2>
+<p class="muted" style="max-width:65ch">Every tool works on its own in under 10 seconds. Together they behave like a small system planner: change your battery in one place and the others already know.</p>
+<div class="grid grid-3" style="margin-top:1.6rem">
+<a class="card" href="/battery-runtime-calculator/">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="17" height="9" rx="2"/><path d="M22 11v3M6 11v3M10 11v3"/></svg></div>
+<h3>Battery runtime calculator</h3>
+<p class="muted">How long will a 100Ah battery last? Enter amp-hours, voltage, load and chemistry — with honest depth-of-discharge and optional Peukert correction for lead-acid.</p>
+<span class="go">Calculate runtime →</span></a>
+<a class="card" href="/solar-panel-charging-time-calculator/">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></div>
+<h3>Solar charging time calculator</h3>
+<p class="muted">How long to recharge your battery from your panels? Includes a peak-sun-hours table for US cities by season so you don't need a second search.</p>
+<span class="go">Calculate charging time →</span></a>
+<a class="card" href="/inverter-size-calculator/">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+<h3>Inverter size calculator</h3>
+<p class="muted">What size inverter do you need? Build an appliance list with surge watts, add a safety margin, and see battery current draw at 12V, 24V and 48V.</p>
+<span class="go">Size my inverter →</span></a>
+</div>
+</div></section>
+
+<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+<p class="kicker">How the system planner works</p>
+<h2>Your numbers travel with you</h2>
+<div class="steps" style="margin-top:1.4rem">
+<div class="step"><div><h3>Add up what you run</h3><p>In the <a href="/inverter-size-calculator/">inverter calculator</a>, list your fridge, lights, laptop and anything with a motor. The running total becomes your saved load.</p></div></div>
+<div class="step"><div><h3>See how long the battery lasts</h3><p>The <a href="/battery-runtime-calculator/">battery runtime calculator</a> opens with that load already filled in. Pick your chemistry and it applies a sensible depth of discharge — 80% for LiFePO4, 50% for lead-acid by default.</p></div></div>
+<div class="step"><div><h3>Check the refill rate</h3><p>The <a href="/solar-panel-charging-time-calculator/">solar charging calculator</a> opens with your battery size. Add panel watts and peak sun hours to see whether one day of sun actually replaces one night of use.</p></div></div>
+</div>
+<div class="callout info"><strong>Private by design:</strong> the shared system is stored in your browser's localStorage only. There is no account, no upload and no tracking of your inputs. Clear it any time with the reset button above or by clearing site data.</div>
+</div></section>
+
+<section><div class="wrap grid grid-2">
+<div>
+<p class="kicker">Why trust these numbers?</p>
+<h2>Built by someone who grades solar panels</h2>
+<p>DevTech Labs Power is made by Muhammad Hamza, a Computer Science student at the Institute of Space Technology (IST) who built PowerGrade, a solar panel grading project. That background is why every page shows its formula, cites where its constants come from, uses conservative defaults, and says plainly where the estimate stops.</p>
+<p>No fake reviews, no invented prices, no affiliate links disguised as results. Just the maths, worked examples you can check by hand, and tables generated from the same formulas the tools use.</p>
+<p><a class="btn btn-navy" href="/about/">About DevTech Labs</a></p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">A quick sanity check</h3>
+<p class="muted">A common setup: 100Ah 12V LiFePO4 battery, 200W of panels, a 100W average load.</p>
+<ul class="tight">
+<li><strong>Runtime:</strong> 100 × 12 × 80% × 90% ÷ 100W ≈ <strong>8.6 hours</strong></li>
+<li><strong>Daily solar yield</strong> at 5 peak sun hours and 75% system efficiency: 200 × 5 × 75% = <strong>750 Wh/day</strong></li>
+<li><strong>Refill:</strong> replacing 80% of the battery (960 Wh) takes about <strong>1.3 days</strong> of that sun</li>
+</ul>
+<p class="small muted">So that system runs the load all evening, but needs a bit more than one good solar day to fully recover. That gap — invisible in single-formula calculators — is exactly what the connected planner is for.</p>
+</div>
+</div></section>
+
+<section class="tight"><div class="wrap">
+<h2>Frequently asked questions</h2>
+<details><summary>How long will a 100Ah battery last?</summary><p>It depends on voltage, chemistry and load. A 100Ah 12V LiFePO4 battery used to 80% depth of discharge through a 90% efficient inverter gives about 864 usable watt-hours: roughly 8.6 hours at 100W, or 17.3 hours at 50W. Use the <a href="/battery-runtime-calculator/">battery runtime calculator</a> for your exact load.</p></details>
+<details><summary>Do these calculators store my data?</summary><p>Your system numbers are saved only in your own browser using localStorage, so the three tools can pre-fill each other. Nothing is uploaded to a server, and there is no account or signup.</p></details>
+<details><summary>Are the results exact?</summary><p>No. They are planning estimates based on the formulas shown on each page. Real runtime varies with temperature, battery age, cable losses and how your appliances actually cycle. Always follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></details>
+<details><summary>Which tool should I start with?</summary><p>Start with the <a href="/inverter-size-calculator/">inverter size calculator</a> to add up what you want to run. That load then pre-fills the battery runtime calculator, and your battery size pre-fills the solar charging time calculator.</p></details>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
+</div></footer>
+</body>
+</html>
