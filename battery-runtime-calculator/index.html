@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Battery Runtime Calculator — How Long Will a 100Ah Battery Last? | DevTech Labs</title>
-<meta name="description" content="Calculate how long a 100Ah (or any) battery will run your load. LiFePO4, AGM and flooded presets with depth of discharge, inverter efficiency and optional Peukert correction.">
+<title>Battery Runtime Calculator — How Long Will It Last?</title>
+<meta name="description" content="How long will a 100Ah battery run your load? LiFePO4, AGM and flooded presets with depth of discharge, inverter efficiency and Peukert correction.">
 <link rel="canonical" href="https://power.devtechlabs.xyz/battery-runtime-calculator/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -20,16 +20,6 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Battery runtime calculator","item":"https://power.devtechlabs.xyz/battery-runtime-calculator/"}]}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How long will a 100Ah 12V battery run a fridge?","acceptedAnswer":{"@type":"Answer","text":"A typical 12V compressor fridge averages roughly 40-60W over a day once cycling is included. On a 100Ah 12V LiFePO4 battery (about 864 usable Wh through an inverter, more on direct DC) that is roughly 14-21 hours. On a 100Ah AGM limited to 50% depth of discharge (about 540 usable Wh) expect roughly 9-13 hours. Measure your fridge's daily watt-hours for a better estimate."}},
-{"@type":"Question","name":"How long will a 100Ah battery run a CPAP?","acceptedAnswer":{"@type":"Answer","text":"Many CPAP machines draw about 30-60W without heated humidification, and considerably more with it. At 40W, a 100Ah 12V LiFePO4 battery gives about 21.6 hours through a 90% efficient inverter — several nights. Check your machine's label and prefer a manufacturer DC adapter where available, since it avoids inverter losses."}},
-{"@type":"Question","name":"Why can't I use 100% of my battery's amp-hours?","acceptedAnswer":{"@type":"Answer","text":"Deep discharge shortens battery life, especially for lead-acid. Planning defaults here are 80% depth of discharge for LiFePO4 and 50% for AGM and flooded lead-acid. Your battery manufacturer's datasheet is the authority for your specific model."}},
-{"@type":"Question","name":"What is the Peukert effect?","acceptedAnswer":{"@type":"Answer","text":"Lead-acid batteries deliver less total capacity when discharged quickly. A battery rated 100Ah at the 20-hour rate gives noticeably fewer amp-hours at high current. The optional Peukert correction on this page models that with an exponent around 1.15-1.25 for many lead-acid batteries. LiFePO4 is barely affected, so the correction is hidden for lithium."}},
-{"@type":"Question","name":"Does inverter efficiency really matter?","acceptedAnswer":{"@type":"Answer","text":"Yes. A 90% efficient inverter turns 10% of your stored energy into heat, and many inverters also draw 5-25W just being switched on. For small DC loads, running directly from 12V can stretch runtime noticeably."}},
-{"@type":"Question","name":"How do I convert amp-hours to watt-hours?","acceptedAnswer":{"@type":"Answer","text":"Multiply amp-hours by volts: 100Ah x 12V = 1,200Wh nominal. Then apply depth of discharge and inverter efficiency to get usable watt-hours — for LiFePO4 at 80% and 90% efficiency, about 864Wh."}}
-]}
 </script>
 <script src="/app.js" defer></script>
 <script src="battery.js" defer></script>
