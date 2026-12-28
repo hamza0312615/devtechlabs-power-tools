@@ -69,8 +69,8 @@
 <select id="volts" data-system="voltage"><option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option></select>
 <span class="hint">Nominal battery voltage. Higher voltage = thinner wire for the same watts.</span></div>
 <div class="field"><label for="material">Wire material</label>
-<select id="material"><option value="copper" selected>Copper</option><option value="aluminium">Aluminium</option></select>
-<span class="hint">Copper is the default for small DC systems. Never size copper-clad aluminium (CCA) from copper tables.</span></div>
+<select id="material"><option value="copper" selected>Copper</option><option value="aluminum">Aluminum</option></select>
+<span class="hint">Copper is the default for small DC systems. Never size copper-clad aluminum (CCA) from copper tables.</span></div>
 <div class="field"><label for="loadValue">Load</label><input id="loadValue" type="number" min="0.1" step="any" value="100" inputmode="decimal">
 <span class="hint">Your saved system load pre-fills here. Sizing an inverter feed? Use DC amps including inverter losses — see the <a href="/inverter-size-calculator/">inverter size calculator</a>.</span></div>
 <div class="field"><label for="loadUnit">Load unit</label>
@@ -79,7 +79,7 @@
 <div class="field"><label for="length">One-way wire length</label><input id="length" type="number" min="0.1" step="any" value="10" inputmode="decimal">
 <span class="hint">Battery to load, one direction. The calculator doubles it for the return wire — the most common sizing mistake is forgetting that.</span></div>
 <div class="field"><label for="lengthUnit">Length unit</label>
-<select id="lengthUnit"><option value="ft" selected>Feet (ft)</option><option value="m">Metres (m)</option></select>
+<select id="lengthUnit"><option value="ft" selected>Feet (ft)</option><option value="m">Meters (m)</option></select>
 <span class="hint">Switching converts the number for you.</span></div>
 <div class="field"><label for="drop">Allowed voltage drop (%)</label><input id="drop" type="number" min="0.5" max="20" step="0.5" value="3" inputmode="decimal">
 <span class="hint">3% for critical circuits, 10% for non-critical — the ABYC / Blue Sea convention.</span></div>
@@ -142,7 +142,7 @@
 
 <h2>The formula</h2>
 <div class="formula">Voltage drop (V) = 2 × L × I × R</div>
-<p>where <em>L</em> is the one-way length, <em>I</em> is current in amps, and <em>R</em> is the wire's resistance per unit length — the factor 2 covers the return wire. Resistance values here are the standard copper table at about 20&nbsp;°C (for example 10 AWG ≈ 0.999&nbsp;Ω per 1,000&nbsp;ft, 6 AWG ≈ 0.395&nbsp;Ω per 1,000&nbsp;ft), the same basis as the ABYC circular-mil formula (CM = 10.75 × amps × round-trip feet ÷ allowed volts) behind the Blue Sea Systems DC wire-selection charts. Aluminium is modelled at 1.64× copper resistance, the resistivity ratio between the two metals.</p>
+<p>where <em>L</em> is the one-way length, <em>I</em> is current in amps, and <em>R</em> is the wire's resistance per unit length — the factor 2 covers the return wire. Resistance values here are the standard copper table at about 20&nbsp;°C (for example 10 AWG ≈ 0.999&nbsp;Ω per 1,000&nbsp;ft, 6 AWG ≈ 0.395&nbsp;Ω per 1,000&nbsp;ft), the same basis as the ABYC circular-mil formula (CM = 10.75 × amps × round-trip feet ÷ allowed volts) behind the Blue Sea Systems DC wire-selection charts. Aluminum is modeled at 1.64× copper resistance, the resistivity ratio between the two metals.</p>
 <p>Voltage drop alone does not make a wire safe — it also has to carry the current without overheating, and its fuse must be small enough to protect it. So a gauge is only recommended here if <strong>both</strong> the drop is within your budget <strong>and</strong> the suggested fuse (next standard size at or above 125% of load current) fits under a conservative planning ampacity cap: the NEC Table 310.16 75&nbsp;°C column, with the small-conductor overcurrent caps applied for 14–10 AWG and 16 AWG capped at 15A on this page. Because marine charts often assume 105&nbsp;°C insulation, this page can recommend one size thicker than a Blue Sea chart for short, high-current runs. That is deliberate: insulation rating, bundling, ambient temperature and terminal ratings all derate real cable, and none of them are visible to a calculator.</p>
 <p>Two honest limits: copper resistance rises about 0.4% per °C, so a hot, heavily loaded cable drops somewhat more voltage than shown; and connections, fuse holders and switches add resistance of their own. If your result lands close to the budget, go one gauge thicker.</p>
 
@@ -181,7 +181,7 @@
 <li><strong>Forgetting the return wire.</strong> A load 15&nbsp;ft away is a 30&nbsp;ft circuit. Charts that ask for “circuit length” want the round trip; this page asks for one-way and doubles it — mixing the two conventions undersizes the wire by a full gauge or more.</li>
 <li><strong>Sizing only for ampacity (“it can carry 30A, so it's fine”).</strong> At 12V, voltage drop usually decides first: 10 AWG can carry 30A without overheating yet drops 0.60V (5.0%) over a 10&nbsp;ft one-way run — a fridge or charger at the far end sees 11.4V and misbehaves.</li>
 <li><strong>Fitting a bigger fuse when one blows.</strong> The fuse protects the wire. If the suggested fuse exceeds the wire's safe capacity, the fix is thicker wire, not a bigger fuse — a wire that becomes the fuse is a fire risk.</li>
-<li><strong>Using copper-clad aluminium (CCA) as if it were copper.</strong> CCA has substantially higher resistance than copper of the same gauge. This calculator's copper results do not apply to it; the aluminium option models solid aluminium, which also needs terminals rated for aluminium and manufacturer-approved installation practice.</li>
+<li><strong>Using copper-clad aluminum (CCA) as if it were copper.</strong> CCA has substantially higher resistance than copper of the same gauge. This calculator's copper results do not apply to it; the aluminum option models solid aluminum, which also needs terminals rated for aluminum and manufacturer-approved installation practice.</li>
 <li><strong>Ignoring connections and temperature.</strong> Corroded lugs, loose terminals and hot engine-space runs all add drop and heat. Crimp properly, protect against chafe and corrosion, and upsize when the result is borderline.</li>
 <li><strong>Trusting the chassis as a free return path.</strong> A dedicated negative wire of the same gauge gives a predictable resistance; bodywork and bonding straps often do not.</li>
 </ul>
@@ -189,7 +189,7 @@
 <h2>Sources for the constants</h2>
 <ul class="tight">
 <li>3% critical / 10% non-critical voltage-drop budgets and the circular-mil sizing method follow ABYC E-11 marine practice as published in Blue Sea Systems' DC wire-selection guidance and charts.</li>
-<li>Copper resistance per 1,000&nbsp;ft is the standard conductor table at about 20&nbsp;°C (the NEC Chapter 9, Table 8 family of values, adjusted from its 75&nbsp;°C reference); aluminium is taken at 1.64× copper resistance.</li>
+<li>Copper resistance per 1,000&nbsp;ft is the standard conductor table at about 20&nbsp;°C (the NEC Chapter 9, Table 8 family of values, adjusted from its 75&nbsp;°C reference); aluminum is taken at 1.64× copper resistance.</li>
 <li>Planning ampacity caps use the NEC Table 310.16 75&nbsp;°C column with small-conductor overcurrent caps for 14–10 AWG — a deliberately conservative stand-in, since the true limit depends on insulation rating, bundling, ambient temperature and terminations.</li>
 <li>Fuse guidance (next standard size at or above 125% of load) is a common continuous-load planning rule; equipment manufacturers may specify a different fuse, and their instruction wins.</li>
 </ul>
@@ -201,7 +201,7 @@
 <details><summary>What is voltage drop, and why does 3% matter so much at 12V?</summary><p>Every wire has resistance, so some voltage is lost as heat along the cable: drop = 2 × one-way length × amps × resistance per unit length. At 12V, 3% is only 0.36V — a fridge, charger or inverter that sees 11.4V instead of 12V may cut out, charge slowly or alarm. The same cable loss on a 48V system is a quarter of the percentage, which is why higher-voltage systems use thinner wire.</p></details>
 <details><summary>Should I use 3% or 10% voltage drop?</summary><p>Use 3% for anything critical or voltage-sensitive: main feeds, inverters, battery chargers, fridges, electronics and navigation or safety lights. 10% is the ABYC allowance for non-critical circuits such as general lighting, where slightly dimmer output is acceptable. When in doubt, 3% — the cost difference is one gauge size, the troubleshooting cost of undersized wire is much larger.</p></details>
 <details><summary>How do I choose the fuse size for a 12V circuit?</summary><p>Start from the load: a common planning rule is the next standard fuse size at or above 125% of the continuous load current (30A load → 40A fuse). Then check the wire: the fuse must not exceed what the wire can safely carry, because the fuse exists to protect the wire from overheating in a fault. If the equipment manufacturer specifies a fuse, follow that instead. Fuse type, interrupt rating and placement near the battery also matter — follow manufacturer instructions and local code.</p></details>
-<details><summary>Can I use aluminium wire instead of copper?</summary><p>Aluminium has about 1.64× the resistance of copper, so it needs roughly two gauge sizes up for the same voltage drop, and lower ampacity at the same gauge. It also requires terminals and lugs rated for aluminium and correct anti-oxidation practice. It can make sense on long, large runs where weight and cost dominate, but copper remains the simpler default for most RV, van and boat DC wiring. Never confuse either with copper-clad aluminium (CCA), which must not be sized from copper tables.</p></details>
+<details><summary>Can I use aluminum wire instead of copper?</summary><p>Aluminum has about 1.64× the resistance of copper, so it needs roughly two gauge sizes up for the same voltage drop, and lower ampacity at the same gauge. It also requires terminals and lugs rated for aluminum and correct anti-oxidation practice. It can make sense on long, large runs where weight and cost dominate, but copper remains the simpler default for most RV, van and boat DC wiring. Never confuse either with copper-clad aluminum (CCA), which must not be sized from copper tables.</p></details>
 <details><summary>AWG or mm² — which size should I buy?</summary><p>They are two names for conductor cross-section: 12 AWG ≈ 3.31&nbsp;mm², 10 AWG ≈ 5.26&nbsp;mm², 8 AWG ≈ 8.37&nbsp;mm², 6 AWG ≈ 13.3&nbsp;mm², 4 AWG ≈ 21.2&nbsp;mm². Buy whichever system your supplier uses, matching or exceeding the cross-section shown in the result — for example a 6 AWG result is satisfied by 16&nbsp;mm² cable, but not by 10&nbsp;mm². Remember lower AWG numbers mean thicker wire.</p></details>
 
 <p style="margin-top:2rem"><a class="btn btn-amber" href="/battery-runtime-calculator/">Next: how long will the battery run this load? →</a></p>
@@ -241,7 +241,7 @@
 <li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li></ul></div>
 <div><h3>Site</h3><ul>
 <li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
-<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
 </div>
 <div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
 </div></footer>

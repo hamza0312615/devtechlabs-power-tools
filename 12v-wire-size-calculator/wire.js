@@ -4,7 +4,7 @@
    length. Copper resistance below is the standard ~20 C table (ohms per 1,000 ft),
    the same basis as the ABYC / Blue Sea Systems DC wire-selection charts
    (their circular-mil constant K = 10.75 gives near-identical results).
-   Aluminium resistance = copper x 1.64 (resistivity ratio).
+   Aluminum resistance = copper x 1.64 (resistivity ratio).
    Planning ampacity caps are deliberately conservative: NEC Table 310.16 75 C
    column, with the small-conductor overcurrent caps for 14-10 AWG applied, and
    16 AWG capped at 15 A here. A gauge is only recommended if BOTH the voltage
@@ -29,9 +29,9 @@ var FUSE_SIZES = [1, 2, 3, 4, 5, 7.5, 10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80
 var AL_RESISTANCE_FACTOR = 1.64;
 var FT_PER_M = 3.28084;
 
-function wireCap(gauge, material) { return material === "aluminium" ? gauge.capAl : gauge.capCu; }
+function wireCap(gauge, material) { return material === "aluminum" ? gauge.capAl : gauge.capCu; }
 function wireResistance(gauge, material) {
-  return gauge.ohmPer1000ft * (material === "aluminium" ? AL_RESISTANCE_FACTOR : 1);
+  return gauge.ohmPer1000ft * (material === "aluminum" ? AL_RESISTANCE_FACTOR : 1);
 }
 function suggestedFuse(amps) {
   var target = amps * 1.25;
@@ -49,7 +49,7 @@ function maxOneWayFt(gauge, material, amps, allowedVolts) {
 function wireSize(input) {
   var volts = Number(input.volts), amps = Number(input.amps);
   var oneWayFt = Number(input.oneWayFt), dropPercent = Number(input.dropPercent);
-  var material = input.material === "aluminium" ? "aluminium" : "copper";
+  var material = input.material === "aluminum" ? "aluminum" : "copper";
   if (!(volts > 0 && amps > 0 && oneWayFt > 0 && dropPercent > 0 && dropPercent < 100)) return null;
   var allowedVolts = volts * dropPercent / 100;
   var fuse = suggestedFuse(amps);
@@ -128,8 +128,8 @@ if (typeof document !== "undefined") {
     var r = wireSize(input);
     if (!r) {
       $("resultGauge").textContent = "Enter valid values";
-      $("resultSub").textContent = input.material === "aluminium"
-        ? "Aluminium sizes here start at 12 AWG — pick 12 AWG or thicker to check, or switch back to copper."
+      $("resultSub").textContent = input.material === "aluminum"
+        ? "Aluminum sizes here start at 12 AWG — pick 12 AWG or thicker to check, or switch back to copper."
         : "Load, length and drop budget must all be above zero.";
       return;
     }
