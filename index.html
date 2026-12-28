@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Off-Grid Power Calculators — Battery, Solar &amp; Inverter Sizing | DevTech Labs</title>
-<meta name="description" content="Free connected calculators for RV, van, cabin and home-backup power: how long a battery lasts, how fast solar recharges it, and what inverter size you need.">
+<meta name="description" content="Free connected calculators for RV, van, cabin and home-backup power: battery runtime, solar charging time, inverter size and 12V wire gauge with voltage drop.">
 <link rel="canonical" href="https://power.devtechlabs.xyz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -21,7 +21,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How long will a 100Ah battery last?","acceptedAnswer":{"@type":"Answer","text":"It depends on voltage, chemistry and load. A 100Ah 12V LiFePO4 battery used to 80% depth of discharge through a 90% efficient inverter gives about 864 usable watt-hours: roughly 8.6 hours at 100W, or 17.3 hours at 50W. Use the battery runtime calculator for your exact load."}},
-{"@type":"Question","name":"Do these calculators store my data?","acceptedAnswer":{"@type":"Answer","text":"Your system numbers are saved only in your own browser using localStorage, so the three tools can pre-fill each other. Nothing is uploaded to a server, and there is no account or signup."}},
+{"@type":"Question","name":"Do these calculators store my data?","acceptedAnswer":{"@type":"Answer","text":"Your system numbers are saved only in your own browser using localStorage, so the four tools can pre-fill each other. Nothing is uploaded to a server, and there is no account or signup."}},
 {"@type":"Question","name":"Are the results exact?","acceptedAnswer":{"@type":"Answer","text":"No. They are planning estimates based on the formulas shown on each page. Real runtime varies with temperature, battery age, cable losses and how your appliances actually cycle. Always follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation."}},
 {"@type":"Question","name":"Which tool should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with the inverter size calculator to add up what you want to run. That load then pre-fills the battery runtime calculator, and your battery size pre-fills the solar charging time calculator."}}
 ]}
@@ -37,6 +37,7 @@
 <a href="/battery-runtime-calculator/">Battery runtime</a>
 <a href="/solar-panel-charging-time-calculator/">Solar charging</a>
 <a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/12v-wire-size-calculator/">Wire size</a>
 <a href="/about/">About</a>
 </nav></div></header>
 
@@ -44,27 +45,27 @@
 <div class="hero"><div class="wrap reveal">
 <span class="eyebrow">Free · No signup · Data stays in your browser</span>
 <h1>Size your off-grid power system as one system.</h1>
-<p class="lede">Most calculators answer one question and forget your numbers. These three share them: add up your appliances, see how long your battery runs them, then check how fast your panels refill it — for an RV, van, cabin, boat or home backup.</p>
+<p class="lede">Most calculators answer one question and forget your numbers. These four share them: add up your appliances, see how long your battery runs them, check how fast your panels refill it, then size the cable that connects it all — for an RV, van, cabin, boat or home backup.</p>
 <div class="hero-actions">
 <a class="btn btn-amber" href="/battery-runtime-calculator/">How long will my battery last?</a>
 <a class="btn btn-ghost" href="/inverter-size-calculator/">Start with my appliances</a>
 </div>
-<div class="trust-row"><span><b>3</b> connected tools</span><span><b>Formulas shown</b> on every page</span><span><b>Conservative</b> defaults</span><span>Updated <b>28 Dec 2026</b></span></div>
+<div class="trust-row"><span><b>4</b> connected tools</span><span><b>Formulas shown</b> on every page</span><span><b>Conservative</b> defaults</span><span>Updated <b>28 Dec 2026</b></span></div>
 </div></div>
 
 <div class="wrap"><div class="system-strip" data-system-strip>
 <strong>Your system</strong>
 <div class="system-values" data-system-values></div>
-<div class="links"><a href="/battery-runtime-calculator/">Battery</a><a href="/solar-panel-charging-time-calculator/">Solar</a><a href="/inverter-size-calculator/">Inverter</a></div>
+<div class="links"><a href="/battery-runtime-calculator/">Battery</a><a href="/solar-panel-charging-time-calculator/">Solar</a><a href="/inverter-size-calculator/">Inverter</a><a href="/12v-wire-size-calculator/">Wire</a></div>
 </div>
 <p class="small muted" style="margin-top:.6rem">Saved only in this browser (localStorage) so the tools pre-fill each other. Nothing is uploaded. <button type="button" class="chip" data-system-clear>Reset saved system</button></p>
 </div>
 
 <section><div class="wrap">
-<p class="kicker">The three tools</p>
+<p class="kicker">The four tools</p>
 <h2>One question each, one shared system</h2>
 <p class="muted" style="max-width:65ch">Every tool works on its own in under 10 seconds. Together they behave like a small system planner: change your battery in one place and the others already know.</p>
-<div class="grid grid-3" style="margin-top:1.6rem">
+<div class="grid grid-2" style="margin-top:1.6rem">
 <a class="card" href="/battery-runtime-calculator/">
 <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="17" height="9" rx="2"/><path d="M22 11v3M6 11v3M10 11v3"/></svg></div>
 <h3>Battery runtime calculator</h3>
@@ -80,6 +81,11 @@
 <h3>Inverter size calculator</h3>
 <p class="muted">What size inverter do you need? Build an appliance list with surge watts, add a safety margin, and see battery current draw at 12V, 24V and 48V.</p>
 <span class="go">Size my inverter →</span></a>
+<a class="card" href="/12v-wire-size-calculator/">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17c4-8 14-8 18 0"/><path d="M3 21c4-8 14-8 18 0"/></svg></div>
+<h3>12V wire size calculator</h3>
+<p class="muted">What gauge wire for your load and cable length? AWG and mm² sized for both voltage drop (3% critical / 10% non-critical) and fuse protection, at 12V, 24V or 48V.</p>
+<span class="go">Size my wire →</span></a>
 </div>
 </div></section>
 
@@ -90,6 +96,7 @@
 <div class="step"><div><h3>Add up what you run</h3><p>In the <a href="/inverter-size-calculator/">inverter calculator</a>, list your fridge, lights, laptop and anything with a motor. The running total becomes your saved load.</p></div></div>
 <div class="step"><div><h3>See how long the battery lasts</h3><p>The <a href="/battery-runtime-calculator/">battery runtime calculator</a> opens with that load already filled in. Pick your chemistry and it applies a sensible depth of discharge — 80% for LiFePO4, 50% for lead-acid by default.</p></div></div>
 <div class="step"><div><h3>Check the refill rate</h3><p>The <a href="/solar-panel-charging-time-calculator/">solar charging calculator</a> opens with your battery size. Add panel watts and peak sun hours to see whether one day of sun actually replaces one night of use.</p></div></div>
+<div class="step"><div><h3>Size the cable</h3><p>The <a href="/12v-wire-size-calculator/">12V wire size calculator</a> opens with your voltage and load. Add the one-way cable length to get a gauge that holds voltage drop in budget with a fuse that protects the wire.</p></div></div>
 </div>
 <div class="callout info"><strong>Private by design:</strong> the shared system is stored in your browser's localStorage only. There is no account, no upload and no tracking of your inputs. Clear it any time with the reset button above or by clearing site data.</div>
 </div></section>
@@ -117,7 +124,7 @@
 <section class="tight"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <details><summary>How long will a 100Ah battery last?</summary><p>It depends on voltage, chemistry and load. A 100Ah 12V LiFePO4 battery used to 80% depth of discharge through a 90% efficient inverter gives about 864 usable watt-hours: roughly 8.6 hours at 100W, or 17.3 hours at 50W. Use the <a href="/battery-runtime-calculator/">battery runtime calculator</a> for your exact load.</p></details>
-<details><summary>Do these calculators store my data?</summary><p>Your system numbers are saved only in your own browser using localStorage, so the three tools can pre-fill each other. Nothing is uploaded to a server, and there is no account or signup.</p></details>
+<details><summary>Do these calculators store my data?</summary><p>Your system numbers are saved only in your own browser using localStorage, so the four tools can pre-fill each other. Nothing is uploaded to a server, and there is no account or signup.</p></details>
 <details><summary>Are the results exact?</summary><p>No. They are planning estimates based on the formulas shown on each page. Real runtime varies with temperature, battery age, cable losses and how your appliances actually cycle. Always follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></details>
 <details><summary>Which tool should I start with?</summary><p>Start with the <a href="/inverter-size-calculator/">inverter size calculator</a> to add up what you want to run. That load then pre-fills the battery runtime calculator, and your battery size pre-fills the solar charging time calculator.</p></details>
 </div></section>
@@ -129,7 +136,8 @@
 <div><h3>Tools</h3><ul>
 <li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
 <li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
-<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li></ul></div>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li>
+<li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li></ul></div>
 <div><h3>Site</h3><ul>
 <li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
 <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>

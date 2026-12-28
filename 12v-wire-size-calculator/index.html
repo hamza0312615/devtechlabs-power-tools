@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12V Wire Size Calculator — AWG, Voltage Drop &amp; Fuse</title>
+<meta name="description" content="Size 12V, 24V or 48V DC wire by amps and length: recommended AWG and mm², actual voltage drop, fuse guidance and max-length table. 3% and 10% presets.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/12v-wire-size-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12V Wire Size Calculator — AWG, Voltage Drop &amp; Fuse">
+<meta property="og:description" content="Recommended AWG and mm², actual voltage drop in volts and percent, fuse guidance and a max-length table for 12/24/48V DC circuits.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/12v-wire-size-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="12V Wire Size Calculator | DevTech Labs">
+<meta name="twitter:description" content="What gauge wire for your 12V load and cable length? Size it for voltage drop and fuse protection together.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"12V wire size calculator","item":"https://power.devtechlabs.xyz/12v-wire-size-calculator/"}]}
+</script>
+<script src="/app.js" defer></script>
+<script src="wire.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M36 6 14 38h14l-4 20 24-34H33z" fill="currentColor"/></svg></span><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a>
+<a href="/battery-runtime-calculator/">Battery runtime</a>
+<a href="/solar-panel-charging-time-calculator/">Solar charging</a>
+<a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/12v-wire-size-calculator/" aria-current="page">Wire size</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero compact"><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> › 12V wire size calculator</p>
+<h1>12V wire size calculator: AWG, voltage drop and fuse</h1>
+<p class="lede">Enter your load and cable length. You get a wire gauge that satisfies <em>both</em> tests — voltage drop within budget, and a fuse that protects the wire — for 12V, 24V and 48V DC circuits in an RV, van, boat or cabin.</p>
+<p class="updated">Last updated 28 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+</div></div>
+
+<div class="wrap tool-shell">
+<div class="system-strip" data-system-strip style="margin:0 0 1rem">
+<strong>Your system</strong><div class="system-values" data-system-values></div>
+<div class="links"><a href="/battery-runtime-calculator/">Battery runtime →</a><a href="/inverter-size-calculator/">Inverter size →</a></div>
+</div>
+
+<div class="tool" id="calculator">
+<div class="tool-grid">
+<div>
+<h2 style="font-size:1.3rem">Your circuit</h2>
+<p class="small muted">Two modes, one page: size a new wire, or check the voltage drop on a wire you already have.</p>
+<div class="presets" role="group" aria-label="Calculator mode">
+<button type="button" class="chip" data-wire-mode="size" aria-pressed="true">Size my wire</button>
+<button type="button" class="chip" data-wire-mode="check" aria-pressed="false">Check voltage drop</button>
+</div>
+<p class="small muted">Quick examples (typical loads — check your labels):</p>
+<div class="presets" role="group" aria-label="Example presets">
+<button type="button" class="chip" data-preset-amps="5" data-preset-ft="15">Fridge · 5A · 15 ft</button>
+<button type="button" class="chip" data-preset-amps="30" data-preset-ft="10">DC-DC charger · 30A · 10 ft</button>
+<button type="button" class="chip" data-preset-amps="10" data-preset-ft="20">Lights &amp; USB · 10A · 20 ft</button>
+</div>
+<div class="fields">
+<div class="field"><label for="volts">System voltage</label>
+<select id="volts" data-system="voltage"><option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option></select>
+<span class="hint">Nominal battery voltage. Higher voltage = thinner wire for the same watts.</span></div>
+<div class="field"><label for="material">Wire material</label>
+<select id="material"><option value="copper" selected>Copper</option><option value="aluminium">Aluminium</option></select>
+<span class="hint">Copper is the default for small DC systems. Never size copper-clad aluminium (CCA) from copper tables.</span></div>
+<div class="field"><label for="loadValue">Load</label><input id="loadValue" type="number" min="0.1" step="any" value="100" inputmode="decimal">
+<span class="hint">Your saved system load pre-fills here. Sizing an inverter feed? Use DC amps including inverter losses — see the <a href="/inverter-size-calculator/">inverter size calculator</a>.</span></div>
+<div class="field"><label for="loadUnit">Load unit</label>
+<select id="loadUnit"><option value="watts" selected>Watts (W)</option><option value="amps">Amps (A)</option></select>
+<span class="hint">Amps from the label is best; watts ÷ volts otherwise.</span></div>
+<div class="field"><label for="length">One-way wire length</label><input id="length" type="number" min="0.1" step="any" value="10" inputmode="decimal">
+<span class="hint">Battery to load, one direction. The calculator doubles it for the return wire — the most common sizing mistake is forgetting that.</span></div>
+<div class="field"><label for="lengthUnit">Length unit</label>
+<select id="lengthUnit"><option value="ft" selected>Feet (ft)</option><option value="m">Metres (m)</option></select>
+<span class="hint">Switching converts the number for you.</span></div>
+<div class="field"><label for="drop">Allowed voltage drop (%)</label><input id="drop" type="number" min="0.5" max="20" step="0.5" value="3" inputmode="decimal">
+<span class="hint">3% for critical circuits, 10% for non-critical — the ABYC / Blue Sea convention.</span></div>
+<div class="field"><label>Drop presets</label>
+<div class="presets" style="margin:0" role="group" aria-label="Voltage drop presets">
+<button type="button" class="chip" data-drop-preset="3">3% critical</button>
+<button type="button" class="chip" data-drop-preset="10">10% non-critical</button>
+</div>
+<span class="hint">Fridges, chargers, inverters, electronics: 3%. General lighting: 10% can be acceptable.</span></div>
+<div class="field full" id="gaugeField" style="display:none"><label for="gauge">Wire gauge to check</label>
+<select id="gauge">
+<option value="16">16 AWG · 1.31 mm²</option><option value="14">14 AWG · 2.08 mm²</option>
+<option value="12">12 AWG · 3.31 mm²</option><option value="10" selected>10 AWG · 5.26 mm²</option>
+<option value="8">8 AWG · 8.37 mm²</option><option value="6">6 AWG · 13.3 mm²</option>
+<option value="4">4 AWG · 21.2 mm²</option><option value="2">2 AWG · 33.6 mm²</option>
+<option value="1">1 AWG · 42.4 mm²</option><option value="1/0">1/0 AWG · 53.5 mm²</option>
+<option value="2/0">2/0 AWG · 67.4 mm²</option><option value="3/0">3/0 AWG · 85.0 mm²</option>
+<option value="4/0">4/0 AWG · 107 mm²</option>
+</select>
+<span class="hint">Voltage-drop mode: the result shows the actual drop on this gauge for your load and length.</span></div>
+</div>
+</div>
+<div class="result" aria-live="polite">
+<p class="label" id="resultLabel">Recommended wire size</p>
+<p class="big" id="resultGauge">12 AWG · 3.31 mm²</p>
+<p class="sub" id="resultSub">copper · 8.3 A over 10.0 ft one-way (20.0 ft round trip)</p>
+<dl>
+<dt>Actual voltage drop</dt><dd id="dropV">0.26 V (2.2%)</dd>
+<dt>Voltage at the load</dt><dd id="voltageAtLoad">11.74 V</dd>
+<dt>Current</dt><dd id="current">8.3 A (100 W at 12V)</dd>
+<dt>Suggested fuse (guidance)</dt><dd id="fuse">15 A</dd>
+<dt>Max length at this drop</dt><dd id="maxLength">13.6 ft (4.1 m) one-way</dd>
+</dl>
+<p class="note" id="resultWarn" style="display:none;color:#ffd9a0;font-weight:700"></p>
+<p class="note">Fuse guidance is the next standard size at or above 125% of load current, and the recommended wire is thick enough for that fuse under this page's conservative planning cap. The fuse protects the wire, not just the appliance — manufacturer instructions and local code override this estimate.</p>
+</div>
+</div>
+<div class="table-wrap"><table>
+<caption id="maxTableCaption">Maximum one-way length for 12 AWG copper at 3% drop on 12V (currents up to this page's 20 A planning cap)</caption>
+<thead><tr><th>Current</th><th>Max one-way length</th><th>Max one-way length</th></tr></thead>
+<tbody id="maxTableBody">
+<tr><td>5 A</td><td>22.7 ft</td><td>6.9 m</td></tr>
+<tr><td>10 A</td><td>11.3 ft</td><td>3.5 m</td></tr>
+<tr><td>15 A</td><td>7.6 ft</td><td>2.3 m</td></tr>
+<tr><td>20 A</td><td>5.7 ft</td><td>1.7 m</td></tr>
+</tbody></table></div>
+<p class="small muted">This table updates with your result: it is the longest one-way run of the recommended (or checked) gauge that still holds your chosen voltage-drop budget at each current.</p>
+</div>
+</div>
+
+<section><div class="wrap prose">
+<h2>How to use this calculator</h2>
+<ol class="tight">
+<li><strong>Pick the system voltage</strong> — 12V, 24V or 48V. The same 240W load is 20A at 12V but only 5A at 48V, which is why bigger systems move up in voltage instead of buying ever-thicker cable.</li>
+<li><strong>Enter the load in amps if the label gives amps</strong>, otherwise watts. For an inverter feed, do not use the AC watts directly: DC current is roughly watts ÷ (volts × inverter efficiency), so a 2,000W inverter at 12V pulls about 185A, not 167A. The <a href="/inverter-size-calculator/">inverter calculator</a> works that out for you.</li>
+<li><strong>Measure the one-way length</strong> along the actual cable route, battery to load, including slack and bends — then let the calculator double it. Voltage drop happens on both the positive and the negative wire.</li>
+<li><strong>Choose a drop budget:</strong> 3% for critical circuits (fridge, charger, inverter, electronics, main feeds), 10% only where a little lost voltage does no harm, such as general lighting. That 3%/10% split is the ABYC marine convention that Blue Sea Systems charts are built on.</li>
+<li><strong>Read the gauge, the actual drop and the fuse together.</strong> If you already own cable, switch to “Check voltage drop”, pick its gauge, and see whether it stays inside your budget before you install it.</li>
+</ol>
+
+<h2>The formula</h2>
+<div class="formula">Voltage drop (V) = 2 × L × I × R</div>
+<p>where <em>L</em> is the one-way length, <em>I</em> is current in amps, and <em>R</em> is the wire's resistance per unit length — the factor 2 covers the return wire. Resistance values here are the standard copper table at about 20&nbsp;°C (for example 10 AWG ≈ 0.999&nbsp;Ω per 1,000&nbsp;ft, 6 AWG ≈ 0.395&nbsp;Ω per 1,000&nbsp;ft), the same basis as the ABYC circular-mil formula (CM = 10.75 × amps × round-trip feet ÷ allowed volts) behind the Blue Sea Systems DC wire-selection charts. Aluminium is modelled at 1.64× copper resistance, the resistivity ratio between the two metals.</p>
+<p>Voltage drop alone does not make a wire safe — it also has to carry the current without overheating, and its fuse must be small enough to protect it. So a gauge is only recommended here if <strong>both</strong> the drop is within your budget <strong>and</strong> the suggested fuse (next standard size at or above 125% of load current) fits under a conservative planning ampacity cap: the NEC Table 310.16 75&nbsp;°C column, with the small-conductor overcurrent caps applied for 14–10 AWG and 16 AWG capped at 15A on this page. Because marine charts often assume 105&nbsp;°C insulation, this page can recommend one size thicker than a Blue Sea chart for short, high-current runs. That is deliberate: insulation rating, bundling, ambient temperature and terminal ratings all derate real cable, and none of them are visible to a calculator.</p>
+<p>Two honest limits: copper resistance rises about 0.4% per °C, so a hot, heavily loaded cable drops somewhat more voltage than shown; and connections, fuse holders and switches add resistance of their own. If your result lands close to the budget, go one gauge thicker.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1 — 12V fridge, 5A, 15 ft from the battery (3% budget)</h3>
+<p>Allowed drop is 3% of 12V = 0.36V. 14 AWG copper (2.525&nbsp;Ω/1,000&nbsp;ft) would drop 2 × 15 × 5 × 2.525 ÷ 1,000 = <strong>0.38V (3.2%)</strong> — just over budget, which is exactly how fridges end up cutting out on low voltage. 12 AWG (1.588&nbsp;Ω/1,000&nbsp;ft) drops 2 × 15 × 5 × 1.588 ÷ 1,000 = <strong>0.24V (2.0%)</strong>, leaving about 11.76V at the fridge. Recommendation: <strong>12 AWG (3.31&nbsp;mm²)</strong>, suggested fuse <strong>7.5A</strong> (125% of 5A, rounded up). This matches the Blue Sea chart answer for the same circuit. Pair it with the <a href="/battery-runtime-calculator/">battery runtime calculator</a> to check the fridge also runs long enough.</p>
+<h3>Example 2 — 30A DC-DC charger, 10 ft one-way (3% budget)</h3>
+<p>8 AWG (0.6282&nbsp;Ω/1,000&nbsp;ft) drops 2 × 10 × 30 × 0.6282 ÷ 1,000 = <strong>0.38V (3.1%)</strong> — over the 0.36V budget, and its 50A planning cap is fine but the drop is not. 6 AWG (0.3951&nbsp;Ω/1,000&nbsp;ft) drops <strong>0.24V (2.0%)</strong>. Recommendation: <strong>6 AWG (13.3&nbsp;mm²)</strong>, suggested fuse <strong>40A</strong> (125% of 30A is 37.5A, next standard size up). The charger could run up to about 15.2&nbsp;ft one-way on that gauge before hitting 3%.</p>
+<h3>Example 3 — why 24V halves the cable: 20A over 25 ft (3% budget)</h3>
+<p>At 24V the budget is 0.72V. 10 AWG drops 2 × 25 × 20 × 0.9988 ÷ 1,000 = <strong>1.00V (4.2%)</strong>, too much; 8 AWG drops <strong>0.63V (2.6%)</strong> and fits, with a 25A suggested fuse. Run the identical 20A load at 12V and the budget shrinks to 0.36V: now you need <strong>4 AWG</strong> (0.25V drop). Same power, same distance — two gauges thicker purely because of voltage. That is the whole argument for 24V/48V in larger systems, and the <a href="/solar-panel-charging-time-calculator/">solar charging calculator</a> shows the refill side of the same system.</p>
+
+<h2>Reference table: 12V wire size at 3% voltage drop</h2>
+<p>Generated from the same formula and planning caps as the calculator. Lengths are maximum <strong>one-way</strong> runs at 12V with a 3% (0.36V) drop budget; a dash means the current exceeds this page's planning cap for that gauge, so the gauge is not recommended at that current however short the run.</p>
+<div class="table-wrap"><table>
+<caption>Maximum one-way length (ft) by gauge and current — 12V, 3% drop, copper</caption>
+<thead><tr><th>Wire size</th><th>Area</th><th>Planning cap</th><th>At 10A</th><th>At 20A</th><th>At 30A</th></tr></thead>
+<tbody>
+<tr><td>16 AWG</td><td>1.31 mm²</td><td>15 A</td><td>4.5 ft</td><td>—</td><td>—</td></tr>
+<tr><td>14 AWG</td><td>2.08 mm²</td><td>15 A</td><td>7.1 ft</td><td>—</td><td>—</td></tr>
+<tr><td>12 AWG</td><td>3.31 mm²</td><td>20 A</td><td>11.3 ft</td><td>5.7 ft</td><td>—</td></tr>
+<tr><td>10 AWG</td><td>5.26 mm²</td><td>30 A</td><td>18.0 ft</td><td>9.0 ft</td><td>6.0 ft</td></tr>
+<tr><td>8 AWG</td><td>8.37 mm²</td><td>50 A</td><td>28.7 ft</td><td>14.3 ft</td><td>9.6 ft</td></tr>
+<tr><td>6 AWG</td><td>13.3 mm²</td><td>65 A</td><td>45.6 ft</td><td>22.8 ft</td><td>15.2 ft</td></tr>
+<tr><td>4 AWG</td><td>21.2 mm²</td><td>85 A</td><td>72.4 ft</td><td>36.2 ft</td><td>24.1 ft</td></tr>
+<tr><td>2 AWG</td><td>33.6 mm²</td><td>115 A</td><td>115.2 ft</td><td>57.6 ft</td><td>38.4 ft</td></tr>
+<tr><td>1 AWG</td><td>42.4 mm²</td><td>130 A</td><td>145.3 ft</td><td>72.6 ft</td><td>48.4 ft</td></tr>
+<tr><td>1/0 AWG</td><td>53.5 mm²</td><td>150 A</td><td>183.1 ft</td><td>91.6 ft</td><td>61.0 ft</td></tr>
+<tr><td>2/0 AWG</td><td>67.4 mm²</td><td>175 A</td><td>231.1 ft</td><td>115.5 ft</td><td>77.0 ft</td></tr>
+<tr><td>3/0 AWG</td><td>85.0 mm²</td><td>200 A</td><td>291.3 ft</td><td>145.6 ft</td><td>97.1 ft</td></tr>
+<tr><td>4/0 AWG</td><td>107 mm²</td><td>230 A</td><td>367.3 ft</td><td>183.7 ft</td><td>122.4 ft</td></tr>
+</tbody></table></div>
+<p class="small muted">Reading it: a 30A load 10&nbsp;ft away needs a gauge whose 30A column allows at least 10&nbsp;ft — 10 AWG allows only 6.0&nbsp;ft and 8 AWG 9.6&nbsp;ft, so 6 AWG it is, exactly as in Example 2. At 24V these lengths roughly double for the same current and percentage; at 48V they roughly quadruple.</p>
+
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Forgetting the return wire.</strong> A load 15&nbsp;ft away is a 30&nbsp;ft circuit. Charts that ask for “circuit length” want the round trip; this page asks for one-way and doubles it — mixing the two conventions undersizes the wire by a full gauge or more.</li>
+<li><strong>Sizing only for ampacity (“it can carry 30A, so it's fine”).</strong> At 12V, voltage drop usually decides first: 10 AWG can carry 30A without overheating yet drops 0.60V (5.0%) over a 10&nbsp;ft one-way run — a fridge or charger at the far end sees 11.4V and misbehaves.</li>
+<li><strong>Fitting a bigger fuse when one blows.</strong> The fuse protects the wire. If the suggested fuse exceeds the wire's safe capacity, the fix is thicker wire, not a bigger fuse — a wire that becomes the fuse is a fire risk.</li>
+<li><strong>Using copper-clad aluminium (CCA) as if it were copper.</strong> CCA has substantially higher resistance than copper of the same gauge. This calculator's copper results do not apply to it; the aluminium option models solid aluminium, which also needs terminals rated for aluminium and manufacturer-approved installation practice.</li>
+<li><strong>Ignoring connections and temperature.</strong> Corroded lugs, loose terminals and hot engine-space runs all add drop and heat. Crimp properly, protect against chafe and corrosion, and upsize when the result is borderline.</li>
+<li><strong>Trusting the chassis as a free return path.</strong> A dedicated negative wire of the same gauge gives a predictable resistance; bodywork and bonding straps often do not.</li>
+</ul>
+
+<h2>Sources for the constants</h2>
+<ul class="tight">
+<li>3% critical / 10% non-critical voltage-drop budgets and the circular-mil sizing method follow ABYC E-11 marine practice as published in Blue Sea Systems' DC wire-selection guidance and charts.</li>
+<li>Copper resistance per 1,000&nbsp;ft is the standard conductor table at about 20&nbsp;°C (the NEC Chapter 9, Table 8 family of values, adjusted from its 75&nbsp;°C reference); aluminium is taken at 1.64× copper resistance.</li>
+<li>Planning ampacity caps use the NEC Table 310.16 75&nbsp;°C column with small-conductor overcurrent caps for 14–10 AWG — a deliberately conservative stand-in, since the true limit depends on insulation rating, bundling, ambient temperature and terminations.</li>
+<li>Fuse guidance (next standard size at or above 125% of load) is a common continuous-load planning rule; equipment manufacturers may specify a different fuse, and their instruction wins.</li>
+</ul>
+
+<div class="callout"><strong>Safety disclaimer:</strong> this is a planning estimate only, not an installation design. High-current DC wiring can start fires if undersized, poorly crimped or incorrectly fused. Follow the equipment and cable manufacturer instructions and your local electrical code, place the fuse to protect the wire as the manufacturer directs, and use a licensed electrician for the final installation.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>What gauge wire do I need for 30A at 12V?</summary><p>It depends on length. At a 3% drop budget, 30A over 10&nbsp;ft one-way needs 6 AWG (0.24V drop; 8 AWG drops 0.38V, just over the 0.36V budget), and over 20&nbsp;ft needs 4 AWG. Even a short 5&nbsp;ft run lands on 8 AWG here: 10 AWG would satisfy voltage drop (0.30V) but the suggested 40A fuse exceeds this page's conservative 30A planning cap for 10 AWG, and the fuse must protect the wire.</p></details>
+<details><summary>What is voltage drop, and why does 3% matter so much at 12V?</summary><p>Every wire has resistance, so some voltage is lost as heat along the cable: drop = 2 × one-way length × amps × resistance per unit length. At 12V, 3% is only 0.36V — a fridge, charger or inverter that sees 11.4V instead of 12V may cut out, charge slowly or alarm. The same cable loss on a 48V system is a quarter of the percentage, which is why higher-voltage systems use thinner wire.</p></details>
+<details><summary>Should I use 3% or 10% voltage drop?</summary><p>Use 3% for anything critical or voltage-sensitive: main feeds, inverters, battery chargers, fridges, electronics and navigation or safety lights. 10% is the ABYC allowance for non-critical circuits such as general lighting, where slightly dimmer output is acceptable. When in doubt, 3% — the cost difference is one gauge size, the troubleshooting cost of undersized wire is much larger.</p></details>
+<details><summary>How do I choose the fuse size for a 12V circuit?</summary><p>Start from the load: a common planning rule is the next standard fuse size at or above 125% of the continuous load current (30A load → 40A fuse). Then check the wire: the fuse must not exceed what the wire can safely carry, because the fuse exists to protect the wire from overheating in a fault. If the equipment manufacturer specifies a fuse, follow that instead. Fuse type, interrupt rating and placement near the battery also matter — follow manufacturer instructions and local code.</p></details>
+<details><summary>Can I use aluminium wire instead of copper?</summary><p>Aluminium has about 1.64× the resistance of copper, so it needs roughly two gauge sizes up for the same voltage drop, and lower ampacity at the same gauge. It also requires terminals and lugs rated for aluminium and correct anti-oxidation practice. It can make sense on long, large runs where weight and cost dominate, but copper remains the simpler default for most RV, van and boat DC wiring. Never confuse either with copper-clad aluminium (CCA), which must not be sized from copper tables.</p></details>
+<details><summary>AWG or mm² — which size should I buy?</summary><p>They are two names for conductor cross-section: 12 AWG ≈ 3.31&nbsp;mm², 10 AWG ≈ 5.26&nbsp;mm², 8 AWG ≈ 8.37&nbsp;mm², 6 AWG ≈ 13.3&nbsp;mm², 4 AWG ≈ 21.2&nbsp;mm². Buy whichever system your supplier uses, matching or exceeding the cross-section shown in the result — for example a 6 AWG result is satisfied by 16&nbsp;mm² cable, but not by 10&nbsp;mm². Remember lower AWG numbers mean thicker wire.</p></details>
+
+<p style="margin-top:2rem"><a class="btn btn-amber" href="/battery-runtime-calculator/">Next: how long will the battery run this load? →</a></p>
+</div></section>
+
+<section class="tight"><div class="wrap">
+<p class="kicker">Related tools</p>
+<h2>Size the rest of the system</h2>
+<div class="grid grid-3" style="margin-top:1.4rem">
+<a class="card" href="/inverter-size-calculator/">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+<h3>Inverter size calculator</h3>
+<p class="muted">Add up your appliances with surge watts and see the DC current your inverter feed cable has to carry at 12V, 24V and 48V.</p>
+<span class="go">Size my inverter →</span></a>
+<a class="card" href="/battery-runtime-calculator/">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="17" height="9" rx="2"/><path d="M22 11v3M6 11v3M10 11v3"/></svg></div>
+<h3>Battery runtime calculator</h3>
+<p class="muted">How long will a 100Ah battery run this load? Honest depth-of-discharge defaults for LiFePO4, AGM and flooded batteries.</p>
+<span class="go">Calculate runtime →</span></a>
+<a class="card" href="/solar-panel-charging-time-calculator/">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></div>
+<h3>Solar charging time calculator</h3>
+<p class="muted">How fast do your panels refill the battery, with a peak-sun-hours table by city and season?</p>
+<span class="go">Calculate charging time →</span></a>
+</div>
+<p class="small muted" style="margin-top:1rem">Or go back to the <a href="/">off-grid power calculators homepage</a> to see how the four tools share your system numbers.</p>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li>
+<li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
+</div></footer>
+</body>
+</html>
