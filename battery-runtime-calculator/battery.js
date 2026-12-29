@@ -75,6 +75,31 @@ if (typeof document !== "undefined") {
         update();
       });
     });
+
+    /* Duty-cycle estimator: average watts = running watts x duty cycle. */
+    function dutyUpdate() {
+      var w = Number($("dutyWatts").value), pct = Number($("dutyPercent").value);
+      if (!(w > 0 && pct > 0 && pct <= 100)) {
+        $("dutyResult").textContent = "Enter running watts and a duty cycle between 1% and 100%.";
+        return null;
+      }
+      var avg = Math.round(w * pct / 100 * 10) / 10;
+      $("dutyResult").textContent = w + " W × " + pct + "% of the time = " + avg +
+        " W average (" + Math.round(avg * 24).toLocaleString("en-US") + " Wh per day).";
+      $("dutyApply").textContent = "Use " + avg + " W as my load";
+      return avg;
+    }
+    ["dutyWatts", "dutyPercent"].forEach(function (id) {
+      $(id).addEventListener("input", dutyUpdate);
+    });
+    $("dutyApply").addEventListener("click", function () {
+      var avg = dutyUpdate();
+      if (avg === null) return;
+      $("load").value = avg;
+      $("load").dispatchEvent(new Event("input", { bubbles: true }));
+      update();
+    });
+    dutyUpdate();
     update();
   });
 }

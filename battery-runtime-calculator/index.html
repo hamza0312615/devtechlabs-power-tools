@@ -12,12 +12,14 @@
 <meta property="og:title" content="Battery Runtime Calculator — How Long Will a 100Ah Battery Last?">
 <meta property="og:description" content="Usable watt-hours and runtime by chemistry, load and inverter efficiency — with formula, worked examples and a reference table.">
 <meta property="og:url" content="https://power.devtechlabs.xyz/battery-runtime-calculator/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://power.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://power.devtechlabs.xyz/og.png">
 <meta name="twitter:title" content="Battery Runtime Calculator | DevTech Labs">
 <meta name="twitter:description" content="How long will your battery run your fridge, CPAP, TV or lights? Free calculator with honest depth-of-discharge defaults.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Battery Runtime Calculator","url":"https://power.devtechlabs.xyz/battery-runtime-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"DevTech Labs"}}
-</script>
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Battery runtime calculator","item":"https://power.devtechlabs.xyz/battery-runtime-calculator/"}]}
 </script>
@@ -42,7 +44,7 @@
 <p class="breadcrumb"><a href="/">Home</a> › Battery runtime calculator</p>
 <h1>Battery runtime calculator: how long will a 100Ah battery last?</h1>
 <p class="lede">Enter your battery and load. Chemistry presets apply honest depth-of-discharge limits, so the answer is usable runtime — not the flattering nameplate number.</p>
-<p class="updated">Last updated 28 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+<p class="updated">Last updated 29 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
 </div></div>
 
 <div class="wrap tool-shell">
@@ -80,6 +82,15 @@
 <label for="peukert">Peukert exponent</label>
 <input id="peukert" type="number" min="1.01" max="1.6" step="0.01" value="1.2" inputmode="decimal">
 <span class="hint">Typical range 1.15–1.25 for many lead-acid batteries; check the datasheet. Capacity is assumed rated at the 20-hour rate.</span></div>
+<div class="field full">
+<label>Cycling load? Estimate its average watts (fridge, freezer, pump)</label>
+<div class="fields">
+<div class="field"><label for="dutyWatts">Watts while running</label><input id="dutyWatts" type="number" min="1" step="any" value="90" inputmode="decimal"><span class="hint">From the label or a plug-in meter, compressor running.</span></div>
+<div class="field"><label for="dutyPercent">Runs what % of the time?</label><input id="dutyPercent" type="number" min="1" max="100" step="1" value="50" inputmode="decimal"><span class="hint">A fridge in a cool room might run 30–50%; in summer heat, 60%+.</span></div>
+</div>
+<p class="small muted" id="dutyResult" aria-live="polite">90 W × 50% of the time = 45 W average.</p>
+<button type="button" class="chip" id="dutyApply">Use 45 W as my load</button>
+</div>
 </div>
 </div>
 <div class="result" aria-live="polite">
@@ -136,6 +147,19 @@
 </tbody></table></div>
 <p class="small muted">Electric heating and air conditioning drain any single 100Ah battery quickly; they need a much larger bank and usually a different plan altogether.</p>
 
+<h2>Fridge and other cycling loads: average watts, not label watts</h2>
+<p>The load field wants <strong>average</strong> watts. A fridge whose compressor draws 90W but only runs half the time averages 45W — and sizing from 90W would halve your expected runtime for no reason. The estimator inside the calculator above does this conversion: running watts × duty cycle. Typical planning ranges, to be replaced by your own measurement where you can:</p>
+<div class="table-wrap"><table>
+<caption>Typical duty cycles for cycling loads (planning estimates)</caption>
+<thead><tr><th>Load</th><th>While running</th><th>Typical duty cycle</th><th>Average</th></tr></thead>
+<tbody>
+<tr><td>12V compressor fridge, cool conditions</td><td>60–90W</td><td>30–50%</td><td>≈ 25–45W</td></tr>
+<tr><td>12V compressor fridge, hot vehicle / summer</td><td>60–90W</td><td>50–80%</td><td>≈ 40–70W</td></tr>
+<tr><td>Household fridge on inverter</td><td>100–200W</td><td>30–50%</td><td>≈ 40–90W, plus inverter idle</td></tr>
+<tr><td>Water pump</td><td>60–120W</td><td>Minutes per day</td><td>Small — count watt-hours instead</td></tr>
+</tbody></table></div>
+<p>These ranges are deliberately labelled typical: ambient temperature, how often the door opens, and how full the fridge is all move the real figure. The honest measurement is a plug-in energy meter (or a shunt monitor on DC) over 24 hours — divide watt-hours by 24 and enter that as your load. Until then, plan with the pessimistic end of the range: running out of battery overnight is the failure you are sizing against. Remember the inverter's own idle draw sits on top of any AC load, 24 hours a day.</p>
+
 <h2>Common mistakes</h2>
 <ul class="tight">
 <li><strong>Planning to use 100% of a lead-acid battery.</strong> Repeated deep discharge destroys cycle life. The 50% default exists for a reason.</li>
@@ -179,7 +203,7 @@
 <li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
 <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
 </div>
-<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 29 Dec 2026</div>
 </div></footer>
 </body>
 </html>
