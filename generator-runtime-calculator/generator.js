@@ -67,6 +67,15 @@ if (typeof document !== "undefined") {
     $("refuels").textContent = fmt(r.tankfulsPerDay, 1) + " tankfuls per day at " + r.hoursPerDay + " h/day";
     $("fuelNeeded").textContent = fmt(r.fuelNeeded, 1) + " " + r.unit + " for " + r.days + " day(s) × " + r.hoursPerDay + " h";
     $("containers").textContent = r.containers + (propane ? " × 20 lb propane tank(s)" : " × 5-gallon can(s)") + " to have on hand";
+    var price = Number($("fuelPrice").value);
+    $("fuelCost").textContent = price > 0
+      ? "$" + fmt(r.fuelNeeded * price, 2) + " for the outage ($" + fmt(r.burnPerHour * price, 2) + "/hour)"
+      : "Enter a fuel price to see cost";
+    var rated = Number($("ratedW").value), fuelAmt = Number($("fuelAmount").value);
+    [[0.25, "spread25"], [0.5, "spread50"], [1, "spread100"]].forEach(function (pair) {
+      var ratio = modelBurnGalPerHour(rated, rated * pair[0]) / modelBurnGalPerHour(rated, Number($("loadW").value));
+      $(pair[1]).textContent = "≈ " + fmt(fuelAmt / (r.burnPerHour * ratio), 1) + " hours";
+    });
   }
   document.addEventListener("DOMContentLoaded", function () {
     try {
@@ -86,7 +95,7 @@ if (typeof document !== "undefined") {
       $("fuelAmount").value = $("fuelType").value === "propane" ? 20 : 5;
       update();
     });
-    ["fuelAmount", "ratedW", "loadW", "makerHours", "makerTank", "makerLoad", "outageDays", "hoursPerDay"]
+    ["fuelAmount", "ratedW", "loadW", "makerHours", "makerTank", "makerLoad", "outageDays", "hoursPerDay", "fuelPrice"]
       .forEach(function (id) { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
     update();
   });

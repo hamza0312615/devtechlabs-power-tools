@@ -84,6 +84,7 @@
 <div class="fields">
 <div class="field"><label for="outageDays">Outage days</label><input id="outageDays" type="number" min="1" step="any" value="3" inputmode="decimal"><span class="hint">Days you want to be covered for.</span></div>
 <div class="field"><label for="hoursPerDay">Generator hours per day</label><input id="hoursPerDay" type="number" min="1" max="24" step="any" value="12" inputmode="decimal"><span class="hint">Many households run 8–16 h/day, not 24 — see below.</span></div>
+<div class="field"><label for="fuelPrice">Fuel price (optional)</label><input id="fuelPrice" type="number" min="0" step="any" placeholder="per gallon / per lb" inputmode="decimal"><span class="hint">Your local price per gallon (gasoline) or per lb (propane). Leave blank to skip cost.</span></div>
 </div>
 </div>
 <div class="result" aria-live="polite">
@@ -95,6 +96,13 @@
 <dt>Refueling</dt><dd id="refuels">0.7 tankfuls per day at 12 h/day</dd>
 <dt>Fuel to store</dt><dd id="fuelNeeded">10.8 gal for 3 day(s) × 12 h</dd>
 <dt>Containers</dt><dd id="containers">3 × 5-gallon can(s) to have on hand</dd>
+<dt>Fuel cost</dt><dd id="fuelCost">Enter a fuel price to see cost</dd>
+</dl>
+<p class="label" style="margin-top:1rem">Same fuel at other loads</p>
+<dl>
+<dt>Quarter load</dt><dd id="spread25">≈ 27 hours</dd>
+<dt>Half load</dt><dd id="spread50">≈ 17 hours</dd>
+<dt>Full load</dt><dd id="spread100">≈ 9.5 hours</dd>
 </dl>
 <p class="note">Planning a battery instead of burning fuel all night? See how long a battery lasts in the <a href="/battery-runtime-calculator/" style="color:#f6c66b;font-weight:700">battery runtime calculator</a>.</p>
 </div>
@@ -114,6 +122,19 @@
 <h2>The formula and its assumptions</h2>
 <div class="formula">Runtime (hours) = fuel ÷ burn rate · Model burn (gal/h) = idle overhead + 0.13 × load (kW)</div>
 <p>The model assumes a gasoline burn rate made of two parts: an idle overhead of 0.03 + 0.012 × rated kW gallons per hour (a bigger engine burns more just turning over), plus about 0.13 gallons per hour for each kilowatt of load. That is roughly 7–8 kWh of electricity per gallon at a good load, falling at light load because the overhead is spread over fewer watts — which is why an oversized generator loafing at quarter load wastes fuel. The constants are fitted to published maker runtimes (for example about 0.30 gal/h for a 3,500W unit at half load, and about 0.12 gal/h for a 2,000W inverter unit at quarter load) and are deliberately shown as an estimate with a ±25% range. Propane is converted by energy: 1 gallon of gasoline ≈ 5.8 lb of propane, so propane burn in lb/h is the gasoline figure × 5.8. In maker mode, burn = maker tank ÷ maker hours, scaled to your load by the model's burn ratio between the two loads, with a ±10–15% range. Eco/throttle modes, altitude, temperature, fuel quality and engine condition all move the real figure — another reason the maker's number wins.</p>
+
+<h2>Checked against published maker figures</h2>
+<p>A model is only worth using if it lands near real machines. These anchors use the makers' own published runtimes and tank sizes; the model column is this page's formula with no maker figure entered.</p>
+<div class="table-wrap"><table>
+<caption>Model estimate vs published maker runtime</caption>
+<thead><tr><th>Generator (published figure)</th><th>Load</th><th>Maker runtime</th><th>This model</th></tr></thead>
+<tbody>
+<tr><td>Honda EU2200i, 1,800W rated, 0.95 gal tank</td><td>Full</td><td>3.2 hours</td><td>≈ 3.3 hours</td></tr>
+<tr><td>Honda EU2200i, 1,800W rated, 0.95 gal tank</td><td>Quarter</td><td>8.1 hours</td><td>≈ 8.6 hours</td></tr>
+<tr><td>3,500W-class portable, half-load burn ≈ 0.32–0.34 gal/h published</td><td>Half</td><td>≈ 15–16 h on 5 gal</td><td>≈ 17 hours</td></tr>
+<tr><td>8,000W-class portable, half-load burn ≈ 0.66 gal/h published</td><td>Half</td><td>≈ 7.6 h on 5 gal</td><td>≈ 7.7 hours</td></tr>
+</tbody></table></div>
+<p class="small muted">The model tracks published figures within roughly 10% at these anchors and is shown with a wider ±25% range in the calculator, because individual engines, eco modes and conditions vary more than these examples. Where your maker's figure differs, enter it above — it replaces the model.</p>
 
 <h2>Worked examples</h2>
 <h3>Example 1 — 3,500W generator, half load, 5 gallons</h3>
