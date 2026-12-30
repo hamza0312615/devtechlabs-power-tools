@@ -102,3 +102,5 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:.45rem 0}
 @media(max-width:860px){.grid-3,.grid-2,.tool-grid,.footer-grid{grid-template-columns:1fr}.result{position:static}nav.main{margin-left:0}.hero{padding:2.6rem 0 2.4rem}section{padding:2.3rem 0}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}.fields{grid-template-columns:1fr}.appliance-row{grid-template-columns:1fr 1fr}.appliance-row .name-cell{grid-column:1/-1}.system-strip .links{margin-left:0}.brand small{display:none}nav.main a{padding:.45rem .55rem;font-size:.9rem}.tool{padding:1.1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.logo-mark{width:38px;height:38px;border-radius:10px;flex:none;display:block}
