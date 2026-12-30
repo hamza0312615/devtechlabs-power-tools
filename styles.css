@@ -95,7 +95,7 @@ details p{color:#33445e}
 footer.site{background:var(--navy);color:#c9d9ef;padding:2.8rem 0 2rem;margin-top:2rem}
 footer.site a{color:#fff}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
-footer h3{color:#fff;margin-top:0}
+footer h2,footer h3{color:#fff;margin-top:0}
 footer ul{list-style:none;padding:0;margin:0}footer li{margin:.45rem 0}
 .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:2rem;padding-top:1.2rem;font-size:.88rem}
 .reveal{animation:rise .6s ease both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -104,3 +104,4 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:.45rem 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .logo-mark{width:38px;height:38px;border-radius:10px;flex:none;display:block}
+footer h2{font-size:1.17rem;letter-spacing:normal;line-height:1.3}
