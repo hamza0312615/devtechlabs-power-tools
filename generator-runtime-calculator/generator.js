@@ -69,10 +69,13 @@ if (typeof document !== "undefined") {
     $("containers").textContent = r.containers + (propane ? " × 20 lb propane tank(s)" : " × 5-gallon can(s)") + " to have on hand";
   }
   document.addEventListener("DOMContentLoaded", function () {
-    if (window.DevTechPower) {
-      var s = window.DevTechPower.load();
-      if (s.loadW > 0) $("loadW").value = s.loadW;
-    }
+    try {
+      var raw = window.localStorage.getItem("devtech-power-system-v1");
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && saved.loadW > 0) $("loadW").value = saved.loadW;
+      }
+    } catch (e) { /* keep the page default load */ }
     document.querySelectorAll("[data-load-frac]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         $("loadW").value = Math.round(Number($("ratedW").value) * Number(btn.getAttribute("data-load-frac")));
