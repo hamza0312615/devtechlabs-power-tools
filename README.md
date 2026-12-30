@@ -2,7 +2,7 @@
 
 Premium static tool website: connected off-grid power sizing calculators
 (battery runtime, solar charging time, inverter size) for RV / van / cabin /
-home-backup users. Built 28 Dec 2026. Files only — deployment is handled by
+home-backup users. Built 28 December 2026. Files only — deployment is handled by
 the coordinator (no deploy/GitHub/DNS/Search Console steps done here).
 
 ## Structure
@@ -63,4 +63,4 @@ Spot checks (expected → actual verified at build):
 
 - Canonical/OG URLs assume `https://power.devtechlabs.xyz/`.
 - No ads, no affiliate links, no analytics — add later per AdSense gate.
-- Last-updated date on pages: 28 Dec 2026.
+- Last-updated date on pages: 28 December 2026.

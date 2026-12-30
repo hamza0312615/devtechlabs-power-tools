@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Bank Calculator — Series vs Parallel, 12/24/48V</title>
+<meta name="description" content="How many 100Ah batteries for a 12V, 24V or 48V bank? Series vs parallel calculator with total Ah, watt-hours, usable capacity by chemistry and wiring cautions.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/battery-bank-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0a1f3d">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Battery Bank Calculator — How Many Batteries for 12V, 24V or 48V?">
+<meta property="og:description" content="Series adds voltage, parallel adds amp-hours. Work out battery count, bank Ah, total and usable kWh for LiFePO4, AGM and flooded lead-acid.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/battery-bank-calculator/">
+<meta property="og:image" content="https://power.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://power.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Battery Bank Calculator | DevTech Labs">
+<meta name="twitter:description" content="Four 100Ah 12V batteries: 48V 100Ah in series or 12V 400Ah in parallel — same 4.8 kWh. Calculate your bank.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Battery bank calculator","item":"https://power.devtechlabs.xyz/battery-bank-calculator/"}]}
+</script>
+<script src="/app.js" defer></script>
+<script src="bank.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a>
+<a href="/battery-runtime-calculator/">Battery runtime</a>
+<a href="/battery-bank-calculator/" aria-current="page">Battery bank</a>
+<a href="/solar-panel-charging-time-calculator/">Solar charging</a>
+<a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/12v-wire-size-calculator/">Wire size</a>
+<a href="/generator-runtime-calculator/">Generator runtime</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero compact"><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> › Battery bank calculator</p>
+<h1>Battery bank calculator: series vs parallel</h1>
+<p class="lede">How many batteries do you need for a 12V, 24V or 48V bank — and how much energy will it really hold? Series wiring adds voltage, parallel wiring adds amp-hours; this calculator works out the count, the layout and the usable kilowatt-hours.</p>
+<p class="updated">Last updated 30 December 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+</div></div>
+
+<div class="wrap tool-shell">
+<div class="callout info"><p><strong>Quick answer:</strong> four 100Ah 12V batteries wired in <strong>series</strong> make a <strong>48V 100Ah</strong> bank; the same four in <strong>parallel</strong> make <strong>12V 400Ah</strong>; two in series, two strings in parallel (2S2P) make <strong>24V 200Ah</strong>. All three hold the same <strong>4.8 kWh</strong> nominal — wiring changes voltage and amp-hours, never total energy. Usable energy is less: about 3.84 kWh for LiFePO4 at 80% depth of discharge, about 2.4 kWh for lead-acid at 50%.</p></div>
+
+<div class="tool" id="calculator">
+<div class="tool-grid">
+<div>
+<h2 style="font-size:1.3rem">Your battery bank</h2>
+<div class="fields">
+<div class="field"><label for="eachVolts">Each battery voltage (V)</label>
+<select id="eachVolts"><option value="6">6V</option><option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option></select>
+<span class="hint">Voltage printed on one battery. Most RV and cabin batteries are 12V.</span></div>
+<div class="field"><label for="eachAh">Each battery capacity (Ah)</label><input id="eachAh" type="number" min="1" step="any" value="100" inputmode="decimal"><span class="hint">Amp-hours of one battery, e.g. 100Ah.</span></div>
+<div class="field"><label for="targetVolts">Target bank voltage (V)</label>
+<select id="targetVolts"><option value="12">12V</option><option value="24">24V</option><option value="36">36V</option><option value="48" selected>48V</option></select>
+<span class="hint">Must match your <a href="/inverter-size-calculator/">inverter</a> and charger voltage.</span></div>
+<div class="field"><label for="parallel">Parallel strings</label><input id="parallel" type="number" min="1" step="1" value="1" inputmode="numeric"><span class="hint">How many series strings side by side. More strings = more amp-hours.</span></div>
+<div class="field"><label for="chemistry">Chemistry</label>
+<select id="chemistry"><option value="lifepo4" selected>LiFePO4 (lithium)</option><option value="agm">AGM lead-acid</option><option value="flooded">Flooded lead-acid</option></select>
+<span class="hint">Sets a sensible depth of discharge below. Never mix chemistries in one bank.</span></div>
+<div class="field"><label for="dod">Depth of discharge (%)</label><input id="dod" type="number" min="1" max="100" step="any" value="80" inputmode="decimal"><span class="hint">How much of the bank you plan to use: 80% LiFePO4, 50% lead-acid by default.</span></div>
+</div>
+<p class="small muted">Common layouts with 100Ah 12V batteries:</p>
+<div class="presets" role="group" aria-label="Battery bank presets">
+<button type="button" class="chip" data-bank-preset="12,100,48,1">4 in series → 48V</button>
+<button type="button" class="chip" data-bank-preset="12,100,12,4">4 in parallel → 12V</button>
+<button type="button" class="chip" data-bank-preset="12,100,24,2">2S2P → 24V</button>
+<button type="button" class="chip" data-bank-preset="12,100,48,2">48V 200Ah (8 batteries)</button>
+</div>
+<p class="small muted" id="bankWarning" aria-live="polite"></p>
+</div>
+<div class="result" aria-live="polite">
+<p class="label">Battery bank</p>
+<p class="big" id="resultBank">48V · 100Ah</p>
+<p class="sub" id="resultSub">4S1P layout — 4 in series × 1 string</p>
+<dl>
+<dt>Total batteries</dt><dd id="totalBatteries">4 batteries (4 series × 1 parallel)</dd>
+<dt>Series per string</dt><dd id="seriesEach">4 × 12V in series per string</dd>
+<dt>Nominal energy</dt><dd id="nominalEnergy">4,800 Wh (4.8 kWh)</dd>
+<dt>Usable energy</dt><dd id="usableEnergy">3,840 Wh (3.84 kWh) at 80% depth of discharge</dd>
+<dt>Usable capacity</dt><dd id="usableAh">80 Ah usable at 48V</dd>
+</dl>
+<p class="note">Next: see how long this bank runs your load in the <a href="/battery-runtime-calculator/" style="color:#f6c66b;font-weight:700">battery runtime calculator</a> — your bank voltage and amp-hours are carried over.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section><div class="wrap prose">
+<h2>How to use this calculator</h2>
+<ol class="tight">
+<li><strong>Start from the system voltage.</strong> Your inverter and solar charge controller decide it: 12V for small RV/van systems, 24V for medium cabins, 48V for larger home-backup systems (higher voltage means lower current for the same watts, so thinner cables — see the <a href="/12v-wire-size-calculator/">wire size calculator</a>).</li>
+<li><strong>Series count is forced by arithmetic.</strong> Target volts ÷ each battery's volts = batteries in series per string. A 48V bank from 12V batteries always needs 4 in series; there is no way around it with those batteries.</li>
+<li><strong>Parallel strings set the capacity.</strong> Each extra string adds one battery's amp-hours at the bank voltage. Need 200Ah at 48V from 100Ah batteries? That is 2 parallel strings of 4 — 8 batteries total.</li>
+<li><strong>Read usable energy, not just nominal.</strong> Chemistry decides how much of the nameplate you should actually use. Then check runtime against your load and recharge time against your panels in the <a href="/solar-panel-charging-time-calculator/">solar charging calculator</a>.</li>
+</ol>
+
+<h2>The formula</h2>
+<div class="formula">Series per string S = target V ÷ each V · Bank Ah = each Ah × parallel strings P · Energy (Wh) = bank V × bank Ah · Usable Wh = Wh × depth of discharge</div>
+<p>Two rules do all the work. <strong>Series</strong> (positive to negative, end to end) adds voltages while the amp-hours of the string stay equal to one battery's amp-hours. <strong>Parallel</strong> (positive to positive, negative to negative) keeps the voltage and adds amp-hours. A layout written <strong>4S2P</strong> means 4 in series per string and 2 strings in parallel — 8 batteries in total. Because energy is volts × amp-hours, and total energy is also just the sum of each battery's energy, no wiring arrangement creates or destroys watt-hours: four 100Ah 12V batteries hold 4 × 12 × 100 = 4,800 Wh however you connect them. What wiring changes is the voltage your equipment sees and the current in your cables. These are the standard series/parallel rules described by <a href="https://www.batteryuniversity.com/article/bu-302-series-and-parallel-battery-configurations" rel="noopener">Battery University (BU-302)</a>, which also stresses using the same battery type with equal voltage and capacity.</p>
+
+<h2>How many 100Ah batteries for 12V, 24V and 48V?</h2>
+<p>Using identical 100Ah 12V batteries. Find your target voltage and the bank capacity you want; the layout and battery count follow.</p>
+<div class="table-wrap"><table>
+<caption>100Ah 12V batteries needed, by bank voltage and capacity</caption>
+<thead><tr><th>Bank</th><th>Layout</th><th>Batteries</th><th>Nominal energy</th></tr></thead>
+<tbody>
+<tr><td>12V 100Ah</td><td>1S1P</td><td>1</td><td>1.2 kWh</td></tr>
+<tr><td>12V 200Ah</td><td>1S2P (parallel)</td><td>2</td><td>2.4 kWh</td></tr>
+<tr><td>12V 400Ah</td><td>1S4P (parallel)</td><td>4</td><td>4.8 kWh</td></tr>
+<tr><td>24V 100Ah</td><td>2S1P (series)</td><td>2</td><td>2.4 kWh</td></tr>
+<tr><td>24V 200Ah</td><td>2S2P</td><td>4</td><td>4.8 kWh</td></tr>
+<tr><td>24V 400Ah</td><td>2S4P</td><td>8</td><td>9.6 kWh</td></tr>
+<tr><td>48V 100Ah</td><td>4S1P (series)</td><td>4</td><td>4.8 kWh</td></tr>
+<tr><td>48V 200Ah</td><td>4S2P</td><td>8</td><td>9.6 kWh</td></tr>
+<tr><td>48V 400Ah</td><td>4S4P</td><td>16</td><td>19.2 kWh</td></tr>
+</tbody></table></div>
+<p class="small muted">Notice the cost of voltage: doubling bank voltage at the same amp-hours doubles the battery count and the stored energy. Amp-hours alone never tell you how big a bank is — always compare watt-hours (or kilowatt-hours) across voltages. A 48V 100Ah bank is four times the energy of a 12V 100Ah battery, not the same size.</p>
+
+<h2>Usable capacity by chemistry</h2>
+<p>Nameplate energy is not usable energy. Draining lead-acid batteries flat shortens their life sharply, so planning defaults use only part of the bank; LiFePO4 tolerates much deeper discharge. The defaults below match the other calculators on this site — adjust the depth-of-discharge field if your maker's manual specifies otherwise.</p>
+<div class="table-wrap"><table>
+<caption>Usable energy from a 4.8 kWh nominal bank, by chemistry</caption>
+<thead><tr><th>Chemistry</th><th>Planning depth of discharge</th><th>Usable from 4.8 kWh</th><th>Usable per 100Ah 12V battery</th></tr></thead>
+<tbody>
+<tr><td>LiFePO4</td><td>80%</td><td>3.84 kWh</td><td>960 Wh</td></tr>
+<tr><td>AGM lead-acid</td><td>50%</td><td>2.4 kWh</td><td>600 Wh</td></tr>
+<tr><td>Flooded lead-acid</td><td>50%</td><td>2.4 kWh</td><td>600 Wh</td></tr>
+</tbody></table></div>
+<p>That is why a lithium bank can be smaller on paper and still run a load longer: at these defaults, 4.8 kWh of LiFePO4 delivers about 60% more usable energy than 4.8 kWh of lead-acid. Feed the usable figure into the <a href="/battery-runtime-calculator/">battery runtime calculator</a> with your average load to get hours, and remember inverter losses (often around 90% efficiency) come off the top as well.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1 — four 100Ah 12V batteries in series for 48V</h3>
+<p>Series per string = 48 ÷ 12 = <strong>4</strong>. One string, so bank capacity stays <strong>100Ah</strong> and energy = 48 × 100 = <strong>4,800 Wh (4.8 kWh)</strong>. As LiFePO4 at 80% depth of discharge, usable energy is 4,800 × 0.8 = <strong>3,840 Wh</strong>. This suits a 48V inverter drawing, say, 2,000W: current is roughly 2,000 ÷ 48 ≈ 42A before losses — far gentler on cables than the ~167A the same load pulls at 12V.</p>
+<h3>Example 2 — the same four batteries in parallel for 12V</h3>
+<p>Parallel keeps voltage at <strong>12V</strong> and adds capacity: 4 × 100 = <strong>400Ah</strong>. Energy = 12 × 400 = <strong>4,800 Wh</strong> — identical to Example 1, as it must be. The trade-off is current: big loads at 12V need very thick, short cables and careful fusing, which the <a href="/12v-wire-size-calculator/">12V wire size calculator</a> will show you.</p>
+<h3>Example 3 — 24V 200Ah cabin bank (2S2P)</h3>
+<p>Series per string = 24 ÷ 12 = 2; parallel strings = 200 ÷ 100 = 2; total batteries = 2 × 2 = <strong>4</strong>. Energy = 24 × 200 = <strong>4.8 kWh</strong> nominal, about <strong>3.84 kWh usable</strong> in LiFePO4 or <strong>2.4 kWh</strong> in AGM. A 300W average load through a 90% efficient inverter then runs roughly 3,840 × 0.9 ÷ 300 ≈ <strong>11.5 hours</strong> on lithium — check your own load in the runtime calculator.</p>
+<h3>Example 4 — how many for 48V 200Ah?</h3>
+<p>Series per string = 4, parallel strings = 200 ÷ 100 = 2, so <strong>8 batteries</strong> and 48 × 200 = <strong>9.6 kWh</strong> nominal. If that count surprises you, the alternative is buying native 48V batteries (one unit, one BMS) instead of stacking 12V units — often simpler and, for lithium, safer than series strings the maker may not approve.</p>
+
+<h2>Cable, balancing and matching cautions</h2>
+<ul class="tight">
+<li><strong>Identical batteries only.</strong> Same chemistry, voltage, capacity, make and age. In series, the weakest battery limits the whole string and gets stressed hardest; mixing an old battery with new ones drags the bank down. Replace a bank as a set.</li>
+<li><strong>LiFePO4 series warning.</strong> Many 12V lithium drop-in batteries must not be wired in series at all — the internal BMS is only rated for its own voltage. Check the manual for an explicit series rating (and a maximum number) before building a 24V or 48V bank from 12V lithium units. The same caution applies to parallel limits.</li>
+<li><strong>Balance parallel current sharing.</strong> Use equal-length cables to a common busbar, or take the main positive and negative from opposite ends of the bank (diagonal take-off), so every string carries its share. Unequal cable resistance makes the nearest battery work hardest and age fastest.</li>
+<li><strong>Series lead-acid drifts.</strong> Batteries in a series string slowly fall out of balance; charge fully and regularly, follow the maker's equalization guidance for flooded batteries, and consider a battery balancer for 24V/48V lead-acid strings.</li>
+<li><strong>Fuse and cable for the current.</strong> A short circuit across a battery bank delivers enormous current. Fit a correctly rated fuse close to the bank (and consider fusing each parallel string), size cables for voltage drop and ampacity with the <a href="/12v-wire-size-calculator/">wire size calculator</a>, insulate terminals, and torque connections to the maker's specification.</li>
+<li><strong>Charge as one bank.</strong> The charger or solar controller must be set for the bank voltage and chemistry. Size the recharge side with the <a href="/solar-panel-charging-time-calculator/">solar charging calculator</a>; for outage backup, compare against a <a href="/generator-runtime-calculator/">generator</a> instead of oversizing the bank for rare events.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Comparing amp-hours across voltages.</strong> 100Ah at 48V stores four times the energy of 100Ah at 12V. Compare watt-hours.</li>
+<li><strong>Thinking series adds amp-hours.</strong> Four 100Ah batteries in series are still a 100Ah bank — at four times the voltage. Parallel is what adds amp-hours.</li>
+<li><strong>Planning on 100% of nameplate.</strong> Especially with lead-acid: usable energy at a life-friendly depth of discharge may be half the label.</li>
+<li><strong>Adding one new battery to an old bank</strong> to “top it up”. The old batteries limit it and the mismatch accelerates wear; expand with a matched set or replace the bank.</li>
+<li><strong>Ignoring maker limits on series/parallel lithium</strong> — an unapproved configuration can void the warranty and, in the worst case, defeat the BMS protection.</li>
+<li><strong>Long, unequal parallel cables</strong> that quietly unbalance current sharing between strings.</li>
+</ul>
+
+<div class="callout"><strong>Safety disclaimer:</strong> this is a planning calculator only. Battery banks store enough energy to cause fire and severe burns if shorted or wired incorrectly. Follow your battery and inverter manufacturers' instructions and local electrical code, use correctly rated fuses and cables, and have final installation done or checked by a licensed electrician.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How many 100Ah batteries do I need for a 48V system?</summary><p>Four 100Ah 12V batteries in series make 48V 100Ah (4.8 kWh). For 48V 200Ah you need eight — two parallel strings of four (4S2P) — giving 9.6 kWh nominal. Before wiring 12V lithium batteries in series, confirm the maker explicitly allows it; many drop-in LiFePO4 batteries are not series-rated.</p></details>
+<details><summary>Is it better to wire batteries in series or parallel?</summary><p>Neither is “better” in energy terms — total watt-hours are identical either way. Series raises voltage, which cuts current and cable size for the same power, suiting larger inverters. Parallel raises amp-hours at the same voltage, suiting existing 12V equipment. Choose the voltage your inverter and charger require, then add parallel strings for capacity.</p></details>
+<details><summary>Does wiring in series increase amp-hours?</summary><p>No. In series, voltages add and amp-hours stay equal to one battery's rating: four 100Ah 12V batteries in series give 48V 100Ah. In parallel, voltage stays and amp-hours add: the same four give 12V 400Ah. Both banks store 4.8 kWh.</p></details>
+<details><summary>How much usable energy is in a 48V 100Ah bank?</summary><p>Nominal energy is 48 × 100 = 4,800 Wh (4.8 kWh). Usable energy depends on chemistry and depth of discharge: about 3.84 kWh for LiFePO4 at 80%, about 2.4 kWh for AGM or flooded lead-acid at 50%, before inverter losses.</p></details>
+<details><summary>Can I mix old and new batteries, or different sizes, in one bank?</summary><p>No — use identical batteries of the same chemistry, capacity and age. In series the weakest battery limits the string and is overstressed; in parallel, mismatched batteries share current unevenly and can circulate current between themselves. Battery University's series/parallel guidance makes the same point: same type, equal voltage and capacity.</p></details>
+<details><summary>What does 2S2P mean?</summary><p>Two batteries in series per string, two strings in parallel — four batteries total. With 100Ah 12V batteries that makes a 24V 200Ah bank storing 4.8 kWh nominal. The first number sets voltage, the second sets amp-hours.</p></details>
+
+<p style="margin-top:2rem"><a class="btn btn-amber" href="/battery-runtime-calculator/">Next: how long will this bank run your load? →</a></p>
+</div></section>
+<section><div class="wrap prose"><h2>Reference</h2><p>For the underlying series and parallel rules — series adds voltage, parallel adds amp-hours, and batteries in a bank should be the same type with equal voltage and capacity — see <a href="https://www.batteryuniversity.com/article/bu-302-series-and-parallel-battery-configurations" rel="noopener">Battery University, BU-302: Series and Parallel Battery Configurations</a>.</p></div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/battery-bank-calculator/">Battery bank calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li>
+<li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li>
+<li><a href="/generator-runtime-calculator/">Generator runtime calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 30 December 2026</div>
+</div></footer>
+<script src="/i18n.js" defer></script>
+</body>
+</html>
