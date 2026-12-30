@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator Runtime Calculator — Hours per Tank &amp; Fuel</title>
+<meta name="description" content="How long will your generator run on 5 gallons or a 20 lb propane tank? Maker-figure-first runtime estimate with fuel burn per hour and outage fuel to store.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/generator-runtime-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Generator Runtime Calculator — How Long on 5 Gallons?">
+<meta property="og:description" content="Runtime hours, fuel burn per hour, refuels per day and fuel to store for an outage — maker figure first, honest estimate range second.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/generator-runtime-calculator/">
+<meta property="og:image" content="https://power.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://power.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Generator Runtime Calculator | DevTech Labs">
+<meta name="twitter:description" content="How long will a generator run on 5 gallons of gas or a 20 lb propane tank? Free calculator with CO safety first.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Generator runtime calculator","item":"https://power.devtechlabs.xyz/generator-runtime-calculator/"}]}
+</script>
+<script src="/app.js" defer></script>
+<script src="generator.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><path d="M36 6 14 38h14l-4 20 24-34H33z" fill="currentColor"/></svg></span><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a>
+<a href="/battery-runtime-calculator/">Battery runtime</a>
+<a href="/solar-panel-charging-time-calculator/">Solar charging</a>
+<a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/12v-wire-size-calculator/">Wire size</a>
+<a href="/generator-runtime-calculator/" aria-current="page">Generator runtime</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero compact"><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> › Generator runtime calculator</p>
+<h1>Generator runtime calculator: how long will it run?</h1>
+<p class="lede">Enter your generator, load and fuel. If you know the maker's published runtime, enter that first — it beats any model. Otherwise you get a labelled estimate with a range, not false precision.</p>
+<p class="updated">Last updated 30 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+</div></div>
+
+<div class="wrap tool-shell">
+<div class="callout info"><p><strong>Quick answer:</strong> a typical 3,500W generator at half load (1,750W) burns about 0.30 gallons per hour, so 5 gallons of gasoline lasts roughly 17 hours (estimate range about 13–22). The same load on a 20 lb propane tank lasts roughly 11–12 hours. A 2,000W inverter generator at quarter load sips about 0.12 gal/h — over 40 hours on 5 gallons. Your maker's published runtime for your exact model is always the better number; enter it below and the calculator uses it as the primary input.</p></div>
+
+<div class="callout"><p><strong>Carbon monoxide kills — read this before you run any generator.</strong> Never run a generator indoors, in a garage, basement, shed or carport, even with doors and windows open. Run it outside only, at least 20 feet from doors, windows and vents, with the exhaust pointed away from the house. Keep battery-operated or battery-backup CO alarms near sleeping areas. If an alarm sounds or anyone feels sick, get outside to fresh air and call emergency services. See the CDC guidance linked in the safety section below.</p></div>
+
+<div class="tool" id="calculator">
+<div class="tool-grid">
+<div>
+<h2 style="font-size:1.3rem">Your generator and fuel</h2>
+<div class="fields">
+<div class="field"><label for="fuelType">Fuel type</label>
+<select id="fuelType"><option value="gasoline" selected>Gasoline</option><option value="propane">Propane</option></select>
+<span class="hint">Dual-fuel unit? Run it once for each fuel — propane usually derates output slightly.</span></div>
+<div class="field"><label for="fuelAmount" id="fuelAmountLabel">Fuel amount (gallons)</label><input id="fuelAmount" type="number" min="0.1" step="any" value="5" inputmode="decimal"><span class="hint">Tank size, or the fuel you have on hand.</span></div>
+<div class="field"><label for="ratedW">Generator size (rated watts)</label><input id="ratedW" type="number" min="100" step="any" value="3500" inputmode="decimal"><span class="hint">Running watts from the label, not peak/starting watts.</span></div>
+<div class="field"><label for="loadW">Load (watts)</label><input id="loadW" type="number" min="10" step="any" value="1750" inputmode="decimal"><span class="hint">Average watts you will actually draw. Not sure? <a href="/inverter-size-calculator/">Add up appliances</a>.</span></div>
+</div>
+<p class="small muted">Load presets (share of rated watts):</p>
+<div class="presets" role="group" aria-label="Load presets">
+<button type="button" class="chip" data-load-frac="0.25">Quarter load</button>
+<button type="button" class="chip" data-load-frac="0.5">Half load</button>
+<button type="button" class="chip" data-load-frac="0.75">Three-quarter load</button>
+<button type="button" class="chip" data-load-frac="1">Full load</button>
+</div>
+<h3>Maker's published runtime (primary mode — recommended)</h3>
+<p class="small muted">Most manuals and listings state something like “12 hours at 50% load on a 3.8-gallon tank”. Enter that here and it replaces the model; the calculator only scales it if your load differs from the maker's stated load. Leave blank to use the model estimate.</p>
+<div class="fields">
+<div class="field"><label for="makerHours">Maker runtime (hours)</label><input id="makerHours" type="number" min="0" step="any" placeholder="e.g. 12" inputmode="decimal"><span class="hint">At the load stated next to it.</span></div>
+<div class="field"><label for="makerTank" id="makerTankLabel">Maker tank size (gallons)</label><input id="makerTank" type="number" min="0" step="any" placeholder="e.g. 3.8" inputmode="decimal"><span class="hint">Same fuel unit as above.</span></div>
+<div class="field"><label for="makerLoad">Maker runtime stated at</label>
+<select id="makerLoad"><option value="25">Quarter load (25%)</option><option value="50" selected>Half load (50%)</option><option value="75">Three-quarter load (75%)</option><option value="100">Full load (100%)</option></select>
+<span class="hint">Quarter and half load are the common published points.</span></div>
+</div>
+<h3>Outage fuel planning</h3>
+<div class="fields">
+<div class="field"><label for="outageDays">Outage days</label><input id="outageDays" type="number" min="1" step="any" value="3" inputmode="decimal"><span class="hint">Days you want to be covered for.</span></div>
+<div class="field"><label for="hoursPerDay">Generator hours per day</label><input id="hoursPerDay" type="number" min="1" max="24" step="any" value="12" inputmode="decimal"><span class="hint">Many households run 8–16 h/day, not 24 — see below.</span></div>
+</div>
+</div>
+<div class="result" aria-live="polite">
+<p class="label">Estimated runtime</p>
+<p class="big" id="resultHours">≈ 16.7 hours</p>
+<p class="sub" id="resultSub">estimated range 13–22 hours · model estimate</p>
+<dl>
+<dt>Fuel burn</dt><dd id="burnRate">0.30 gal/hour</dd>
+<dt>Refuelling</dt><dd id="refuels">0.7 tankfuls per day at 12 h/day</dd>
+<dt>Fuel to store</dt><dd id="fuelNeeded">10.8 gal for 3 day(s) × 12 h</dd>
+<dt>Containers</dt><dd id="containers">3 × 5-gallon can(s) to have on hand</dd>
+</dl>
+<p class="note">Planning a battery instead of burning fuel all night? See how long a battery lasts in the <a href="/battery-runtime-calculator/" style="color:#f6c66b;font-weight:700">battery runtime calculator</a>.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section><div class="wrap prose">
+<h2>How to use this calculator</h2>
+<ol class="tight">
+<li><strong>Maker figure first.</strong> If your manual or listing gives a runtime at a stated load and tank size, enter all three numbers. That is a measurement of your exact engine, so it beats the generic model below — the calculator then only adjusts for a different load, and the range tightens.</li>
+<li><strong>Load is average watts.</strong> A fridge cycling on and off, lights and a TV might average 400–800W even though their labels add up to more. Runtime is set by the average, not the peak — but the generator must still start the largest motor, which is a sizing question for the <a href="/inverter-size-calculator/">inverter size calculator</a> appliance list.</li>
+<li><strong>Read the range, not just the headline.</strong> The model estimate carries a ±25% burn-rate spread because real generators of the same size differ that much. Plan fuel storage from the pessimistic end.</li>
+<li><strong>Hours per day is your biggest lever.</strong> Running 12 hours a day instead of 24 halves fuel use and lets a <a href="/battery-runtime-calculator/">battery bank</a> carry the quiet hours overnight.</li>
+</ol>
+
+<h2>The formula and its assumptions</h2>
+<div class="formula">Runtime (hours) = fuel ÷ burn rate · Model burn (gal/h) = idle overhead + 0.13 × load (kW)</div>
+<p>The model assumes a gasoline burn rate made of two parts: an idle overhead of 0.03 + 0.012 × rated kW gallons per hour (a bigger engine burns more just turning over), plus about 0.13 gallons per hour for each kilowatt of load. That is roughly 7–8 kWh of electricity per gallon at a good load, falling at light load because the overhead is spread over fewer watts — which is why an oversized generator loafing at quarter load wastes fuel. The constants are fitted to published maker runtimes (for example about 0.30 gal/h for a 3,500W unit at half load, and about 0.12 gal/h for a 2,000W inverter unit at quarter load) and are deliberately shown as an estimate with a ±25% range. Propane is converted by energy: 1 gallon of gasoline ≈ 5.8 lb of propane, so propane burn in lb/h is the gasoline figure × 5.8. In maker mode, burn = maker tank ÷ maker hours, scaled to your load by the model's burn ratio between the two loads, with a ±10–15% range. Eco/throttle modes, altitude, temperature, fuel quality and engine condition all move the real figure — another reason the maker's number wins.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1 — 3,500W generator, half load, 5 gallons</h3>
+<p>Idle overhead 0.03 + 0.012 × 3.5 = 0.072 gal/h, plus 0.13 × 1.75 kW = 0.228 gal/h, total ≈ <strong>0.30 gal/h</strong>. Five gallons ÷ 0.30 = <strong>about 17 hours</strong>, with an honest estimate range of roughly 13–22 hours depending on the exact engine.</p>
+<h3>Example 2 — same generator, maker's figure entered</h3>
+<p>Suppose the maker publishes 12 hours at half load on a 3.8-gallon tank. Burn = 3.8 ÷ 12 = 0.32 gal/h, so 5 gallons lasts about <strong>15.8 hours</strong> — close to the model here, but now it is your engine's number, and the range tightens to roughly 14–18 hours. If the maker figure and the model disagree strongly, trust the maker.</p>
+<h3>Example 3 — fuel for a 3-day outage</h3>
+<p>At 0.30 gal/h running 12 hours a day for 3 days: 0.30 × 36 = <strong>10.8 gallons</strong>, so have <strong>three 5-gallon cans</strong> on hand (rounding up, and one can is your margin). Running the same load 24 hours a day would need about 21.6 gallons — five cans — which is why the hours-per-day choice matters more than small burn-rate differences.</p>
+
+<h2>How long will a generator run on 5 gallons of gas?</h2>
+<p>Model estimates from the formula above. Real runtimes vary by engine — treat these as planning ranges, and check your maker's published figure.</p>
+<div class="table-wrap"><table>
+<caption>Estimated runtime on 5 gallons of gasoline, by generator size and load</caption>
+<thead><tr><th>Generator size</th><th>Quarter load</th><th>Half load</th><th>Full load</th></tr></thead>
+<tbody>
+<tr><td>2,000W inverter</td><td>≈ 42 hours</td><td>≈ 27 hours</td><td>≈ 16 hours</td></tr>
+<tr><td>3,500W</td><td>≈ 27 hours</td><td>≈ 17 hours</td><td>≈ 9.5 hours</td></tr>
+<tr><td>5,000W</td><td>≈ 20 hours</td><td>≈ 12 hours</td><td>≈ 6.8 hours</td></tr>
+<tr><td>7,500W</td><td>≈ 14 hours</td><td>≈ 8.2 hours</td><td>≈ 4.6 hours</td></tr>
+<tr><td>10,000W</td><td>≈ 11 hours</td><td>≈ 6.2 hours</td><td>≈ 3.4 hours</td></tr>
+</tbody></table></div>
+<p class="small muted">Note the pattern: doubling the generator size at the same fraction of load roughly halves runtime on the same fuel, because the load doubled too. What matters for fuel is the watts you actually draw — a big generator running a small load still pays its larger idle overhead.</p>
+
+<h2>Generator fuel consumption per hour</h2>
+<div class="table-wrap"><table>
+<caption>Estimated gasoline burn rate (gallons per hour), by size and load</caption>
+<thead><tr><th>Generator size</th><th>Quarter load</th><th>Half load</th><th>Full load</th></tr></thead>
+<tbody>
+<tr><td>2,000W inverter</td><td>0.12 gal/h</td><td>0.18 gal/h</td><td>0.31 gal/h</td></tr>
+<tr><td>3,500W</td><td>0.19 gal/h</td><td>0.30 gal/h</td><td>0.53 gal/h</td></tr>
+<tr><td>5,000W</td><td>0.25 gal/h</td><td>0.42 gal/h</td><td>0.74 gal/h</td></tr>
+<tr><td>7,500W</td><td>0.36 gal/h</td><td>0.61 gal/h</td><td>1.09 gal/h</td></tr>
+<tr><td>10,000W</td><td>0.47 gal/h</td><td>0.80 gal/h</td><td>1.45 gal/h</td></tr>
+</tbody></table></div>
+<p>Multiply burn rate by hours to get fuel: a 7,500W unit at half load for 12 hours a day over 3 days burns about 0.61 × 36 ≈ 22 gallons. If that number surprises you, the fix is usually a smaller load or fewer running hours — or letting <a href="/solar-panel-charging-time-calculator/">solar panels</a> and a battery carry the daytime load and saving the generator for charging and heavy appliances.</p>
+
+<h2>How much fuel to store for a generator</h2>
+<p>Work backwards from the outage you are planning for: <strong>fuel = burn rate × hours per day × days</strong>, then round up to whole 5-gallon cans (or 20 lb propane tanks) and add one container of margin. Three planning points matter more than the arithmetic:</p>
+<ul class="tight">
+<li><strong>Decide your hours per day honestly.</strong> Fridge, lights, phones and a fan overnight can run from a battery; the generator then only needs to run in blocks to recharge and run heavy loads. 8–12 h/day is a common plan; 24 h/day doubles or triples storage.</li>
+<li><strong>Gasoline goes stale.</strong> Untreated gasoline degrades in roughly 3–6 months; fuel stabiliser extends that, and rotating cans into a car keeps stock fresh. Propane in a sealed tank stores for years, which is its big planning advantage.</li>
+<li><strong>Store it safely</strong> — see the fuel storage section below. Never store fuel in living space, and check local rules on quantities.</li>
+</ul>
+
+<h2>How long will a generator run on a 20 lb propane tank?</h2>
+<p>Propane burn is about 5.8 lb for every gallon-of-gasoline-equivalent, so runtimes are shorter than the 5-gallon gasoline figures above — a 20 lb tank holds roughly the energy of 3.4 gallons of gasoline.</p>
+<div class="table-wrap"><table>
+<caption>Estimated runtime on a 20 lb propane tank, by size and load</caption>
+<thead><tr><th>Generator size</th><th>Quarter load</th><th>Half load</th><th>Full load</th></tr></thead>
+<tbody>
+<tr><td>2,000W inverter</td><td>≈ 29 hours</td><td>≈ 19 hours</td><td>≈ 11 hours</td></tr>
+<tr><td>3,500W</td><td>≈ 19 hours</td><td>≈ 11.5 hours</td><td>≈ 6.5 hours</td></tr>
+<tr><td>5,000W</td><td>≈ 14 hours</td><td>≈ 8.3 hours</td><td>≈ 4.7 hours</td></tr>
+<tr><td>7,500W</td><td>≈ 9.5 hours</td><td>≈ 5.7 hours</td><td>≈ 3.1 hours</td></tr>
+<tr><td>10,000W</td><td>≈ 7.3 hours</td><td>≈ 4.3 hours</td><td>≈ 2.4 hours</td></tr>
+</tbody></table></div>
+<p class="small muted">Watch the exchange-tank trap: many swap cages sell “20 lb” tanks filled to only 15 lb. At 15 lb, multiply the table by 0.75 — the 3,500W half-load figure drops from about 11.5 to about 8.6 hours. Dual-fuel generators also typically produce slightly fewer watts on propane than on gasoline; check both ratings on the label.</p>
+
+<h2>Half load vs quarter load: why load fraction matters</h2>
+<p>Halving the load does not double the runtime, because the idle overhead keeps burning. On the 3,500W example, quarter load (875W) burns about 0.19 gal/h against 0.30 gal/h at half load — runtime on 5 gallons rises from about 17 to about 27 hours, a 1.6× gain, not 2×. Two practical consequences: first, an oversized generator running a tiny load is the most wasteful setup of all; second, batching heavy loads (run the water heater, pump and battery charger together for a few hours, then shut down) uses fuel far better than idling all day for a fridge. Inverter generators with an eco mode throttle down at light load and beat these estimates at quarter load — if yours has one, the maker's quarter-load runtime will show it, which is one more reason to enter the maker figure.</p>
+
+<h2>Carbon monoxide safety — the non-negotiable part</h2>
+<div class="callout"><p><strong>Never run a generator indoors.</strong> Not in a garage with the door open, not in a basement, shed, carport or porch. Carbon monoxide is colourless and odourless, and a portable generator can produce as much CO as hundreds of cars. Run it <strong>outside only, at least 20 feet from doors, windows and vents</strong>, exhaust pointed away from the house and from any building people enter. Keep <strong>battery-operated or battery-backup CO alarms</strong> near sleeping areas and test them. If an alarm sounds or anyone has headache, dizziness, nausea or confusion, get everyone outside to fresh air immediately and call emergency services — do not go back in to fetch belongings. A CO shut-off sensor on the generator is a backstop, never a licence to run it closer. Guidance: <a href="https://www.cdc.gov/natural-disasters/psa-toolkit/prevent-carbon-monoxide-poisoning.html" rel="noopener">CDC — Prevent Carbon Monoxide Poisoning</a>.</p></div>
+<ul class="tight">
+<li><strong>Never backfeed.</strong> Plugging a generator into a wall outlet can electrocute utility workers and start fires. Use extension cords rated for the load, or a transfer switch/interlock installed by a licensed electrician.</li>
+<li><strong>Refuel cold, outdoors.</strong> Shut down and let the engine cool before refuelling; gasoline on a hot exhaust ignites. Keep fuel away from the running generator.</li>
+<li><strong>Wet conditions:</strong> keep the generator dry and on level ground, handle cords with dry hands, and follow the maker's grounding instructions.</li>
+</ul>
+
+<h2>Fuel storage safety</h2>
+<ul class="tight">
+<li>Store gasoline only in approved, labelled containers, outside living space, away from ignition sources and direct heat, and within local quantity rules. Keep containers closed and upright.</li>
+<li>Use fuel stabiliser for storage beyond a few months and rotate stock — write the fill date on each can.</li>
+<li>Store propane tanks upright, outdoors or in a ventilated area, never in a basement or living space, and check hoses and regulators for damage and leaks before use.</li>
+<li>Keep a suitable fire extinguisher accessible, and never store fuel near the generator's exhaust path.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Trusting a generic table over your maker's figure.</strong> Two 3,500W generators can differ by a quarter in burn rate. The published runtime for your model is the primary input here for exactly that reason.</li>
+<li><strong>Sizing fuel from peak watts.</strong> Runtime follows average load. A house idling at 600W average with a 3,000W well-pump surge burns fuel like 600W, not 3,000W.</li>
+<li><strong>Planning 24 hours a day by default.</strong> Most outage plans work in blocks, with a <a href="/battery-runtime-calculator/">battery</a> covering the night. Hours per day is the biggest fuel lever you control.</li>
+<li><strong>Forgetting the 15 lb exchange tank</strong> and stale gasoline — both quietly cut the runtime you planned on.</li>
+<li><strong>Running the generator too close to the house</strong> because the cord is short. Buy the longer heavy-duty cord; 20 feet minimum, exhaust away.</li>
+</ul>
+
+<div class="callout"><strong>Safety disclaimer:</strong> this is a planning estimate only. Real runtime varies with load profile, eco mode, altitude, temperature, fuel and engine condition — your maker's published runtime and manual override these figures. Follow manufacturer instructions and local rules for generator placement, fuel storage and electrical connection, and use a licensed electrician for any transfer switch or panel work.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How long will a generator run on 5 gallons of gas?</summary><p>It depends on size and load. Model estimates: a 2,000W inverter generator about 42 hours at quarter load and 27 at half; a 3,500W unit about 27 hours at quarter load, 17 at half and 9.5 at full; a 7,500W unit about 14, 8.2 and 4.6 hours. Your maker's published runtime for your exact model is the better figure — enter it in the calculator above.</p></details>
+<details><summary>How much fuel does a generator use per hour?</summary><p>Roughly 0.12 gal/h for a 2,000W inverter unit at quarter load, about 0.30 gal/h for a 3,500W generator at half load, and about 0.61 gal/h for a 7,500W unit at half load. Burn rate is an idle overhead plus about 0.13 gallons per hour per kilowatt of load, so light loads on big generators are the least efficient.</p></details>
+<details><summary>How long does a 20 lb propane tank last on a generator?</summary><p>About 11–12 hours for a 3,500W generator at half load, about 19 hours at quarter load, and about 6.5 hours at full load. A 2,000W inverter unit at half load runs roughly 19 hours. Beware exchange tanks filled to 15 lb instead of 20 — multiply by 0.75.</p></details>
+<details><summary>How much fuel should I store for a 3-day outage?</summary><p>Fuel = burn rate × hours per day × days, rounded up to whole cans plus a margin. A 3,500W generator at half load running 12 hours a day for 3 days needs about 10.8 gallons — three 5-gallon cans. Running 24 hours a day roughly doubles that, so decide your daily running hours first.</p></details>
+<details><summary>Is propane or gasoline better for generator runtime?</summary><p>Per container, gasoline carries more energy: 5 gallons of gasoline ≈ 29 lb of propane equivalent, so a 20 lb tank runs shorter than a 5-gallon can at the same load. Propane's advantages are storage life (years in a sealed tank versus months for gasoline) and cleaner running; dual-fuel units also usually make slightly fewer watts on propane. Compare with the fuel switch in the calculator.</p></details>
+<details><summary>Where is it safe to run a generator?</summary><p>Outside only, at least 20 feet from doors, windows and vents, exhaust pointed away from the house — never indoors, in a garage, basement, shed or carport, even with doors open. Keep battery-operated or battery-backup CO alarms near sleeping areas. See the CDC guidance linked in the safety section.</p></details>
+
+<p style="margin-top:2rem"><a class="btn btn-amber" href="/battery-runtime-calculator/">Next: how long will a battery carry the night? →</a></p>
+</div></section>
+<section><h2>Reference</h2><p>For generator carbon-monoxide safety — placement at least 20 feet from the home, never indoors, and CO alarms — see the <a href="https://www.cdc.gov/natural-disasters/psa-toolkit/prevent-carbon-monoxide-poisoning.html" rel="noopener">CDC's Prevent Carbon Monoxide Poisoning guidance</a>.</p></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li>
+<li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li>
+<li><a href="/generator-runtime-calculator/">Generator runtime calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 30 Dec 2026</div>
+</div></footer>
+<script src="/i18n.js" defer></script>
+</body>
+</html>

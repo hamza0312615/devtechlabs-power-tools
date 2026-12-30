@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Off-Grid Power Calculators — Battery, Solar, Inverter</title>
-<meta name="description" content="Free connected calculators for RV, van, cabin and home-backup power: battery runtime, solar charging time, inverter size and 12V wire gauge with voltage drop.">
+<meta name="description" content="Free connected calculators for RV, van, cabin and home-backup power: battery runtime, solar charging time, inverter size, 12V wire gauge and generator runtime with fuel planning.">
 <link rel="canonical" href="https://power.devtechlabs.xyz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -32,6 +32,7 @@
 <a href="/solar-panel-charging-time-calculator/">Solar charging</a>
 <a href="/inverter-size-calculator/">Inverter size</a>
 <a href="/12v-wire-size-calculator/">Wire size</a>
+<a href="/generator-runtime-calculator/">Generator runtime</a>
 <a href="/about/">About</a>
 </nav></div></header>
 
@@ -39,24 +40,24 @@
 <div class="hero"><div class="wrap reveal">
 <span class="eyebrow">Free · No signup · Data stays in your browser</span>
 <h1>Size your off-grid power system as one system.</h1>
-<p class="lede">Most calculators answer one question and forget your numbers. These four share them: add up your appliances, see how long your battery runs them, check how fast your panels refill it, then size the cable that connects it all — for an RV, van, cabin, boat or home backup.</p>
+<p class="lede">Most calculators answer one question and forget your numbers. These five share them: add up your appliances, see how long your battery runs them, check how fast your panels refill it, then size the cable that connects it all — for an RV, van, cabin, boat or home backup.</p>
 <div class="hero-actions">
 <a class="btn btn-amber" href="/battery-runtime-calculator/">How long will my battery last?</a>
 <a class="btn btn-ghost" href="/inverter-size-calculator/">Start with my appliances</a>
 </div>
-<div class="trust-row"><span><b>4</b> connected tools</span><span><b>Formulas shown</b> on every page</span><span><b>Conservative</b> defaults</span><span>Updated <b>28 Dec 2026</b></span></div>
+<div class="trust-row"><span><b>5</b> connected tools</span><span><b>Formulas shown</b> on every page</span><span><b>Conservative</b> defaults</span><span>Updated <b>30 Dec 2026</b></span></div>
 </div></div>
 
 <div class="wrap"><div class="system-strip" data-system-strip>
 <strong>Your system</strong>
 <div class="system-values" data-system-values></div>
-<div class="links"><a href="/battery-runtime-calculator/">Battery</a><a href="/solar-panel-charging-time-calculator/">Solar</a><a href="/inverter-size-calculator/">Inverter</a><a href="/12v-wire-size-calculator/">Wire</a></div>
+<div class="links"><a href="/battery-runtime-calculator/">Battery</a><a href="/solar-panel-charging-time-calculator/">Solar</a><a href="/inverter-size-calculator/">Inverter</a><a href="/12v-wire-size-calculator/">Wire</a><a href="/generator-runtime-calculator/">Generator</a></div>
 </div>
 <p class="small muted" style="margin-top:.6rem">Saved only in this browser (localStorage) so the tools pre-fill each other. Nothing is uploaded. <button type="button" class="chip" data-system-clear>Reset saved system</button></p>
 </div>
 
 <section><div class="wrap">
-<p class="kicker">The four tools</p>
+<p class="kicker">The five tools</p>
 <h2>One question each, one shared system</h2>
 <p class="muted" style="max-width:65ch">Every tool works on its own in under 10 seconds. Together they behave like a small system planner: change your battery in one place and the others already know.</p>
 <div class="grid grid-2" style="margin-top:1.6rem">
@@ -80,6 +81,11 @@
 <h3>12V wire size calculator</h3>
 <p class="muted">What gauge wire for your load and cable length? AWG and mm² sized for both voltage drop (3% critical / 10% non-critical) and fuse protection, at 12V, 24V or 48V.</p>
 <span class="go">Size my wire →</span></a>
+<a class="card" href="/generator-runtime-calculator/">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V5h6v3M17 12h.01M7 15h6"/></svg></div>
+<h3>Generator runtime calculator</h3>
+<p class="muted">How long will your generator run on 5 gallons or a 20 lb propane tank? Maker-figure-first estimate with fuel burn, refuels and outage fuel to store — CO safety prominent.</p>
+<span class="go">Calculate runtime →</span></a>
 </div>
 </div></section>
 
@@ -118,7 +124,7 @@
 <section class="tight"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <details><summary>How long will a 100Ah battery last?</summary><p>It depends on voltage, chemistry and load. A 100Ah 12V LiFePO4 battery used to 80% depth of discharge through a 90% efficient inverter gives about 864 usable watt-hours: roughly 8.6 hours at 100W, or 17.3 hours at 50W. Use the <a href="/battery-runtime-calculator/">battery runtime calculator</a> for your exact load.</p></details>
-<details><summary>Do these calculators store my data?</summary><p>Your system numbers are saved only in your own browser using localStorage, so the four tools can pre-fill each other. Nothing is uploaded to a server, and there is no account or signup.</p></details>
+<details><summary>Do these calculators store my data?</summary><p>Your system numbers are saved only in your own browser using localStorage, so the five tools can pre-fill each other. Nothing is uploaded to a server, and there is no account or signup.</p></details>
 <details><summary>Are the results exact?</summary><p>No. They are planning estimates based on the formulas shown on each page. Real runtime varies with temperature, battery age, cable losses and how your appliances actually cycle. Always follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></details>
 <details><summary>Which tool should I start with?</summary><p>Start with the <a href="/inverter-size-calculator/">inverter size calculator</a> to add up what you want to run. That load then pre-fills the battery runtime calculator, and your battery size pre-fills the solar charging time calculator.</p></details>
 </div></section>
@@ -131,12 +137,13 @@
 <li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
 <li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
 <li><a href="/inverter-size-calculator/">Inverter size calculator</a></li>
-<li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li></ul></div>
+<li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li>
+<li><a href="/generator-runtime-calculator/">Generator runtime calculator</a></li></ul></div>
 <div><h3>Site</h3><ul>
 <li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
 <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
 </div>
-<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 30 Dec 2026</div>
 </div></footer>
 <script src="/i18n.js" defer></script>
 </body>
