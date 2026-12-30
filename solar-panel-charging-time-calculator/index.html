@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solar Panel Charging Time Calculator for Batteries</title>
-<meta name="description" content="Calculate how long solar panels take to recharge a battery, with peak sun hours by US city and season, system losses included, formula and worked examples.">
+<meta name="description" content="Calculate how long solar panels take to recharge a battery and how much power a panel produces per day, with peak sun hours by US city, losses included.">
 <link rel="canonical" href="https://power.devtechlabs.xyz/solar-panel-charging-time-calculator/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -44,7 +44,7 @@
 <p class="breadcrumb"><a href="/">Home</a> › Solar panel charging time calculator</p>
 <h1>Solar panel charging time calculator</h1>
 <p class="lede">How many days of sun to refill your battery? Panel watts, peak sun hours and realistic system losses — plus a city-by-season sun table below.</p>
-<p class="updated">Last updated 28 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+<p class="updated">Last updated 30 Dec 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
 </div></div>
 
 <div class="wrap tool-shell">
@@ -81,6 +81,8 @@
 <dl>
 <dt>Energy to replace</dt><dd id="energyWh">600 Wh</dd>
 <dt>Solar yield</dt><dd id="dailyWh">750 Wh/day</dd>
+<dt>Daily output in amp-hours</dt><dd id="dailyAh">62.5 Ah/day at 12V</dd>
+<dt>Monthly output (30 days)</dt><dd id="monthlyKwh">22.5 kWh</dd>
 <dt>Equivalent</dt><dd id="pshNeeded">4 peak sun hours</dd>
 <dt>Panels for 1-day refill</dt><dd id="panelOneDay">160 W</dd>
 </dl>
@@ -110,6 +112,19 @@
 <p>A 200Ah 12V LiFePO4 bank cycled to 80% needs 200 × 12 × 0.8 = <strong>1,920Wh</strong> back. With 400W of panels at 4 peak sun hours and 75% efficiency (1,200Wh/day), that is <strong>1.6 days</strong>. To refill in a single day at that sun level you would need about 640W of panels.</p>
 <h3>Example 3 — winter reality check</h3>
 <p>The same 100Ah battery at 50% (600Wh to replace) with 200W of panels in a Seattle winter — about 1.4 peak sun hours, 70% efficiency — yields only 196Wh/day. Refill takes about <strong>3.1 days</strong>. Season and latitude matter more than panel brand.</p>
+
+<h2>How much power does a solar panel produce per day?</h2>
+<p>Daily output is the same denominator the charging calculator uses: <strong>panel watts × peak sun hours × system efficiency</strong>. A 200W panel at 5 peak sun hours and a realistic 75% system efficiency produces 200 × 5 × 0.75 = <strong>750Wh per day</strong> — about 62.5 amp-hours into a 12V battery, or roughly 22.5kWh over a 30-day month of similar days. The calculator above shows these three figures for your own panel, sun and voltage; change any input and they update.</p>
+<div class="table-wrap"><table>
+<caption>Estimated daily output in watt-hours per day at 75% system efficiency</caption>
+<thead><tr><th>Panel size</th><th>3 peak sun hours</th><th>4 peak sun hours</th><th>5 peak sun hours</th><th>6 peak sun hours</th></tr></thead>
+<tbody>
+<tr><td>100W</td><td>225 Wh/day</td><td>300 Wh/day</td><td>375 Wh/day</td><td>450 Wh/day</td></tr>
+<tr><td>200W</td><td>450 Wh/day</td><td>600 Wh/day</td><td>750 Wh/day</td><td>900 Wh/day</td></tr>
+<tr><td>400W</td><td>900 Wh/day</td><td>1,200 Wh/day</td><td>1,500 Wh/day</td><td>1,800 Wh/day</td></tr>
+<tr><td>800W</td><td>1,800 Wh/day</td><td>2,400 Wh/day</td><td>3,000 Wh/day</td><td>3,600 Wh/day</td></tr>
+</tbody></table></div>
+<p>Two honest warnings about this table. First, it is an <strong>average-day planning estimate</strong>: a cloudy day can produce a tenth of the clear-day figure, which is why battery size — checked with the <a href="/battery-runtime-calculator/">battery runtime calculator</a> — is your buffer. Second, output you cannot store or use at midday is wasted once the battery is full, so a bigger array only helps if your battery or daytime loads can absorb it. To turn watt-hours into amp-hours at your voltage, divide by volts: 750Wh ÷ 12V = 62.5Ah, 750Wh ÷ 24V = 31.3Ah.</p>
 
 <h2>Peak sun hours by US city and season</h2>
 <p>Rounded typical estimates for a reasonably tilted, unshaded array, in the style of NREL PVWatts outputs. Treat them as planning figures, not measurements: your roof angle, shading and exact location move the real number, so confirm with <a href="https://pvwatts.nrel.gov/" rel="noopener">NREL PVWatts</a> before buying.</p>
@@ -150,6 +165,7 @@
 
 <h2>Frequently asked questions</h2>
 <details><summary>How long does a 200W solar panel take to charge a 100Ah battery?</summary><p>Replacing 50% of a 100Ah 12V battery means putting back 600Wh. A 200W panel at 5 peak sun hours and 75% system efficiency yields about 750Wh per day, so roughly 0.8 days of typical sun. In winter in a northern city the same job can take three days or more.</p></details>
+<details><summary>How much power does a 100W solar panel produce per day?</summary><p>At 5 peak sun hours and 75% system efficiency, about 375Wh per day — roughly 31 amp-hours into a 12V battery. At 3 peak sun hours (a northern winter or a poor angle) it falls to about 225Wh. The table above covers 100W to 800W arrays at 3–6 peak sun hours.</p></details>
 <details><summary>What are peak sun hours?</summary><p>Peak sun hours are the equivalent number of hours per day at full 1,000 W/m² sunlight. Five peak sun hours on a 200W panel means about 1,000Wh before system losses, regardless of how many clock hours the sun was up. They vary strongly by location and season.</p></details>
 <details><summary>Why is system efficiency only 70–80%?</summary><p>Panel ratings are measured in lab conditions. Real systems lose energy to panel temperature, imperfect angle, dust, wiring, the charge controller and battery charging losses. A combined 70–80% planning factor is realistic for a well-installed small system; flat-mounted or partly shaded panels do worse.</p></details>
 <details><summary>Does the last part of charging take longer?</summary><p>For lead-acid yes: absorption charging tapers current as the battery nears full, so the final 10–20% is slow. LiFePO4 accepts charge at a steadier rate until nearly full. This calculator estimates energy replacement, so treat a full 0–100% lead-acid recharge as taking longer than the raw energy maths suggests.</p></details>
@@ -172,7 +188,7 @@
 <li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
 <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
 </div>
-<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 28 Dec 2026</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 30 Dec 2026</div>
 </div></footer>
 </body>
 </html>

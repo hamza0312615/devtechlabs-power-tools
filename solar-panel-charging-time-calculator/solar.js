@@ -33,6 +33,9 @@ if (typeof document !== "undefined") {
     $("resultSub").textContent = "of typical sun to replace " + $("recharge").value + "% of this battery";
     $("energyWh").textContent = Math.round(r.energyWh).toLocaleString("en-US") + " Wh";
     $("dailyWh").textContent = Math.round(r.dailyWh).toLocaleString("en-US") + " Wh/day";
+    var volts = Number($("volts").value);
+    if ($("dailyAh") && volts > 0) $("dailyAh").textContent = (Math.round(r.dailyWh / volts * 10) / 10).toLocaleString("en-US") + " Ah/day at " + volts + "V";
+    if ($("monthlyKwh")) $("monthlyKwh").textContent = (Math.round(r.dailyWh * 30 / 100) / 10).toLocaleString("en-US") + " kWh";
     $("pshNeeded").textContent = (Math.round(r.peakSunHoursNeeded * 10) / 10).toLocaleString("en-US") + " peak sun hours";
     $("panelOneDay").textContent = Math.round(r.panelWForOneDay).toLocaleString("en-US") + " W";
     if (window.DevTechPower) {
