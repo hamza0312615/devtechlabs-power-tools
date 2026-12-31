@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Charge Controller Size Calculator — MPPT Amps</title>
+<meta name="description" content="What size MPPT charge controller do you need? Array watts ÷ battery volts, plus cold-weather string Voc, array Isc and PWM size — free, no signup.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/solar-charge-controller-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0a1f3d">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solar Charge Controller Size Calculator — MPPT Amps &amp; Volts">
+<meta property="og:description" content="MPPT amps from array watts and battery voltage, cold string Voc check, array Isc and PWM alternative in one free calculator.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/solar-charge-controller-calculator/">
+<meta property="og:image" content="https://power.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://power.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Solar Charge Controller Size Calculator | DevTech Labs">
+<meta name="twitter:description" content="What size MPPT do you need for 400W on 12V, 800W on 24V or 2,400W on 48V? Amps, cold Voc and Isc checks, free.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Solar charge controller calculator","item":"https://power.devtechlabs.xyz/solar-charge-controller-calculator/"}]}
+</script>
+<script src="/app.js" defer></script>
+<script src="controller.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a>
+<a href="/battery-runtime-calculator/">Battery runtime</a>
+<a href="/battery-bank-calculator/">Battery bank</a>
+<a href="/solar-panel-charging-time-calculator/">Solar charging</a>
+<a href="/solar-charge-controller-calculator/" aria-current="page">Charge controller</a>
+<a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/12v-wire-size-calculator/">Wire size</a>
+<a href="/generator-runtime-calculator/">Generator runtime</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero compact"><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> › Solar charge controller calculator</p>
+<h1>Solar charge controller size calculator</h1>
+<p class="lede">Two numbers size an MPPT controller: output amps (array watts ÷ battery volts) and maximum PV voltage (your string's open-circuit voltage on the coldest morning). This calculator checks both, plus array short-circuit current.</p>
+<p class="updated">Last updated 31 December 2026 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+</div></div>
+
+<div class="wrap tool-shell">
+<div class="callout info"><p><strong>Quick answer:</strong> a 400W array on a 12V battery charges at 400 ÷ 12 = 33.3A; with a 25% design margin that is 41.7A, so choose a <strong>50A MPPT</strong> (a 40A unit covers the 33.3A maximum and simply limits rare peaks). The same 400W on 24V needs only a 25A class controller, and on 48V a 15A class. Amps are only half the job: two 22.6V-Voc panels in series reach about 49.9V at −10°C, so the controller also needs a PV voltage rating above that — a 75V class or higher.</p></div>
+
+<div class="tool" id="calculator">
+<div class="tool-grid">
+<div>
+<h2 style="font-size:1.3rem">Your array and battery</h2>
+<div class="fields">
+<div class="field"><label for="arrayWatts">Total array size (watts)</label><input id="arrayWatts" type="number" min="10" step="any" value="400" inputmode="decimal"><span class="hint">Rated watts of every panel added together.</span></div>
+<div class="field"><label for="batteryVolts">Battery voltage</label>
+<select id="batteryVolts"><option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option></select>
+<span class="hint">Nominal bank voltage — the single biggest lever on controller amps.</span></div>
+<div class="field"><label for="margin">Design margin (%)</label><input id="margin" type="number" min="0" max="100" step="any" value="25" inputmode="decimal"><span class="hint">25% covers cold, bright peaks above rated watts. Set 0 to see the bare maximum.</span></div>
+<div class="field"><label for="batteryAh">Battery capacity (Ah)</label><input id="batteryAh" type="number" min="1" step="any" value="200" inputmode="decimal"><span class="hint">For the charge-rate (C) check. Size the bank with the <a href="/battery-bank-calculator/">battery bank calculator</a>.</span></div>
+</div>
+<p class="small muted">Array presets:</p>
+<div class="presets" role="group" aria-label="Array size presets">
+<button type="button" class="chip" data-array-w="200">200W</button>
+<button type="button" class="chip" data-array-w="400">400W</button>
+<button type="button" class="chip" data-array-w="800">800W</button>
+<button type="button" class="chip" data-array-w="1200">1,200W</button>
+</div>
+<h3>Panel string (voltage and current limits)</h3>
+<p class="small muted">Voc and Isc are on the panel label/datasheet. Series panels add voltage; parallel strings add current. Exceeding the controller's PV voltage limit can destroy it — this check is not optional.</p>
+<div class="fields">
+<div class="field"><label for="panelVoc">Panel Voc (volts)</label><input id="panelVoc" type="number" min="1" step="any" value="22.6" inputmode="decimal"><span class="hint">Open-circuit voltage at 25°C, e.g. ≈22.6V for a typical 100W panel.</span></div>
+<div class="field"><label for="series">Panels in series per string</label><input id="series" type="number" min="1" step="1" value="2" inputmode="numeric"><span class="hint">Whole number.</span></div>
+<div class="field"><label for="panelIsc">Panel Isc (amps)</label><input id="panelIsc" type="number" min="0.1" step="any" value="5.9" inputmode="decimal"><span class="hint">Short-circuit current from the label.</span></div>
+<div class="field"><label for="parallel">Parallel strings</label><input id="parallel" type="number" min="1" step="1" value="2" inputmode="numeric"><span class="hint">Whole number.</span></div>
+<div class="field"><label for="coeff">Voc temperature coefficient (%/°C)</label><input id="coeff" type="number" min="-1" max="0" step="any" value="-0.30" inputmode="decimal"><span class="hint">Negative, from the datasheet; −0.25 to −0.35 is typical.</span></div>
+<div class="field"><label for="minTemp">Coldest expected temperature (°C)</label><input id="minTemp" type="number" min="-60" max="40" step="any" value="-10" inputmode="decimal"><span class="hint">Record-low morning, not the average winter day.</span></div>
+</div>
+</div>
+<div class="result" aria-live="polite">
+<p class="label">Recommended controller</p>
+<p class="big" id="resultAmps">50A MPPT</p>
+<p class="sub" id="resultSub">design current 41.7A with margin · nominal 33.3A</p>
+<dl>
+<dt>Nominal charge current</dt><dd id="nominalA">33.3A</dd>
+<dt>Design current (with margin)</dt><dd id="designA">41.7A</dd>
+<dt>Cold string Voc</dt><dd id="coldVoc">49.9V (string 45.2V at 25°C)</dd>
+<dt>PV voltage rating needed</dt><dd id="pvVolts">at least 75V class</dd>
+<dt>Array short-circuit current</dt><dd id="arrayIsc">11.8A — controller PV Isc limit must exceed this</dd>
+<dt>PWM alternative</dt><dd id="pwmSize">15A PWM (design 14.8A)</dd>
+<dt>Charge rate</dt><dd id="chargeRate">0.25C at full controller output (0.17C nominal)</dd>
+</dl>
+<p class="note" id="controllerWarning"></p>
+<p class="note">Next check how fast this array refills the bank in the <a href="/solar-panel-charging-time-calculator/" style="color:#f6c66b;font-weight:700">solar charging time calculator</a>.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section><div class="wrap prose">
+<h2>How to use this calculator</h2>
+<ol class="tight">
+<li><strong>Array watts</strong> is every panel's rated watts added up — four 100W panels are a 400W array however they are wired.</li>
+<li><strong>Battery voltage</strong> decides the amps. The same array needs twice the controller on 12V as on 24V, because the controller delivers its output at battery voltage.</li>
+<li><strong>Panel Voc, series count and coldest temperature</strong> decide the voltage class. Panel voltage rises as it gets colder, so the string must be checked at your record-low temperature, not at 25°C.</li>
+<li><strong>Panel Isc and parallel strings</strong> give the array short-circuit current, which must stay under the controller's PV current limit on its datasheet.</li>
+</ol>
+
+<h2>The formulas</h2>
+<div class="formula">MPPT amps = array watts ÷ battery volts × (1 + margin) · Cold Voc = series × Voc × (1 + coefficient × (Tmin − 25))</div>
+<p>An MPPT controller is a DC-DC converter: it takes panel power at string voltage and delivers nearly the same power at battery voltage, so output current is power divided by battery voltage. Dividing by nominal voltage (12/24/48V) rather than the slightly higher charging voltage is deliberately conservative. The 25% margin covers cold, bright days and cloud-edge reflections when panels briefly exceed their rated watts; it is a design allowance, not a claim that the array produces 25% extra all day. The result is rounded up to the next common controller size (10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 100A and above). For voltage, the datasheet Voc is measured at 25°C cell temperature and rises by the temperature coefficient for every degree colder — with a −0.30%/°C coefficient, a string at −10°C sits 10.5% above its 25°C Voc. That cold figure must stay below the controller's maximum PV voltage, with margin to spare.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1 — 400W on 12V (the default above)</h3>
+<p>400 ÷ 12 = 33.3A nominal; × 1.25 = 41.7A design, so the next standard size is a <strong>50A MPPT</strong>. Wired 2S2P with 22.6V-Voc panels, the string is 45.2V at 25°C and about <strong>49.9V at −10°C</strong>, so a 75V-class PV rating clears it. Array Isc is 2 × 5.9 = 11.8A. Into a 200Ah bank, full 50A output is 0.25C — comfortable for most LiFePO4, and the nominal 33.3A is 0.17C.</p>
+<h3>Example 2 — 800W on 24V</h3>
+<p>800 ÷ 24 = 33.3A; × 1.25 = 41.7A → again a <strong>50A MPPT</strong>, for double the array of Example 1. This is why larger systems move to 24V or 48V: controller amps (and wire sizes) halve or quarter. Check the run with the <a href="/12v-wire-size-calculator/">wire size calculator</a>.</p>
+<h3>Example 3 — 2,400W cabin array on 48V</h3>
+<p>2,400 ÷ 48 = 50A; × 1.25 = 62.5A → a <strong>70A MPPT</strong>. On 12V the same array would need 200A nominal — beyond common single controllers — which is the practical reason cabin-scale systems are built at 48V.</p>
+<h3>Example 4 — the cold-voltage trap</h3>
+<p>Three 22.6V-Voc panels in series look safe for a 75V controller at 25°C: 67.8V. At −10°C the string reaches about 74.9V — effectively at the limit — and at −20°C about 77.0V, over it. That string belongs on a 100V-class controller. Always run the cold check with your record-low temperature.</p>
+
+<h2>Charge controller size by array wattage</h2>
+<p>Recommended MPPT size with the 25% design margin, rounded up to the next standard rating. Read across to see what a higher battery voltage saves.</p>
+<div class="table-wrap"><table>
+<caption>MPPT controller amps by array size and battery voltage (25% margin)</caption>
+<thead><tr><th>Array</th><th>12V battery</th><th>24V battery</th><th>48V battery</th></tr></thead>
+<tbody>
+<tr><td>100W</td><td>15A</td><td>10A</td><td>10A</td></tr>
+<tr><td>200W</td><td>25A</td><td>15A</td><td>10A</td></tr>
+<tr><td>300W</td><td>40A</td><td>20A</td><td>10A</td></tr>
+<tr><td>400W</td><td>50A</td><td>25A</td><td>15A</td></tr>
+<tr><td>600W</td><td>70A</td><td>40A</td><td>20A</td></tr>
+<tr><td>800W</td><td>100A</td><td>50A</td><td>25A</td></tr>
+<tr><td>1,000W</td><td>120A</td><td>60A</td><td>30A</td></tr>
+<tr><td>1,200W</td><td>150A</td><td>70A</td><td>40A</td></tr>
+<tr><td>1,600W</td><td>200A</td><td>100A</td><td>50A</td></tr>
+<tr><td>2,000W</td><td>250A</td><td>120A</td><td>60A</td></tr>
+<tr><td>2,400W</td><td>250A</td><td>150A</td><td>70A</td></tr>
+</tbody></table></div>
+<p class="small muted">A controller one size below the table still works — it limits output at its rating on the brightest peaks and loses a little midday energy (often called clipping or over-paneling). That can be a sensible saving, provided the PV voltage and Isc limits are still respected and the maker allows the array size. What you must never exceed is the voltage limit.</p>
+
+<h2>MPPT vs PWM sizing</h2>
+<p>A PWM controller does not convert voltage; it connects the panel to the battery in pulses, so it is sized on panel current, not watts: <strong>PWM amps = parallel strings × panel Isc × 1.25</strong>. The default 2S2P example needs only a 15A PWM by current — but PWM also needs the panel voltage to roughly match the battery, so a series string built for MPPT wastes most of its voltage on PWM, and harvest is typically lower, especially in cold or low light. PWM suits small, simple 12V systems with matched panels; MPPT suits series strings, higher battery voltages and any array where the extra harvest matters. The calculator shows both sizes from the same inputs so the trade-off is visible.</p>
+
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Dividing by panel voltage instead of battery voltage.</strong> Controller amps are output amps at battery voltage. 600W is 50A on 12V and 25A on 24V — the panel voltage does not enter the amps calculation.</li>
+<li><strong>Checking Voc at 25°C only.</strong> The datasheet figure is a lab temperature. A string that fits at 25°C can exceed the limit on the coldest morning of the year, and over-voltage damage is typically not covered by warranty.</li>
+<li><strong>Forgetting the Isc limit.</strong> Parallel strings add short-circuit current. The controller's maximum PV short-circuit current is a separate datasheet limit from its output amps.</li>
+<li><strong>Ignoring the battery's maximum charge current.</strong> A big controller into a small bank can exceed the maker's charge-rate limit; check the C-rate shown above and set a charge limit if your controller offers one.</li>
+<li><strong>Undersizing wire and fuses to match.</strong> Controller output current is what the battery-side cable and fuse must carry — size them with the <a href="/12v-wire-size-calculator/">wire size calculator</a>, and fuse close to the battery.</li>
+</ul>
+
+<div class="callout"><strong>Safety disclaimer:</strong> this is a planning estimate. Always confirm against your controller and panel datasheets — maximum PV voltage, maximum PV short-circuit current, permitted array size and battery charge limits — and follow manufacturer instructions and local electrical code. Exceeding the PV voltage limit can permanently damage the controller. Use a licensed electrician for final installation where required.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>What size charge controller do I need for 400W of solar?</summary><p>On a 12V battery: 400 ÷ 12 = 33.3A, so a 50A MPPT with a 25% margin (a 40A unit covers the maximum and clips rare peaks). On 24V a 25A class controller is enough, and on 48V a 15A class. You also need a PV voltage rating above your string's cold-weather Voc.</p></details>
+<details><summary>How many amps is a 100W solar panel on a 12V battery?</summary><p>Through an MPPT controller, 100 ÷ 12 ≈ 8.3A at full rated output, so a 15A controller with margin, or 10A bare minimum. Real output is usually below rating except on cold, bright days.</p></details>
+<details><summary>Can a charge controller be too big?</summary><p>Electrically, an oversized MPPT is generally safe — it simply never reaches its rating — as long as PV voltage and Isc limits are respected and the battery's maximum charge current is not exceeded. The cost is money and sometimes higher self-consumption. Undersizing voltage class is the dangerous direction.</p></details>
+<details><summary>What happens if I exceed the controller's PV voltage?</summary><p>It can permanently damage the controller, and makers typically exclude over-voltage damage from warranty. Panel Voc rises in cold weather, so check the string at your record-low temperature with the coefficient from the panel datasheet, and leave margin below the limit.</p></details>
+<details><summary>Do I need MPPT or PWM?</summary><p>PWM is cheaper and fine for small systems where panel voltage matches the battery. MPPT harvests more — particularly with series strings, cold weather and higher battery voltages — and lets you wire panels in series to cut cable losses. Size PWM on panel Isc × parallel strings × 1.25; size MPPT on array watts ÷ battery volts.</p></details>
+<details><summary>Why does battery voltage change the controller size?</summary><p>Because the controller's amp rating is output current at battery voltage, and power is volts × amps. The same 800W array is about 67A into 12V, 33A into 24V and 17A into 48V. Higher voltage means a smaller controller and thinner cables for the same power.</p></details>
+
+<p style="margin-top:2rem"><a class="btn btn-amber" href="/solar-panel-charging-time-calculator/">Next: how fast will solar refill the battery? →</a></p>
+</div></section>
+<section><div class="wrap prose"><h2>Reference</h2><p>For matching modules to MPPT controllers — temperature-corrected Voc, start voltage and array oversizing — see Victron Energy's <a href="https://www.victronenergy.com/knowledge-articles/2014/3/28/matching-victron-energy-solar-modules-to-the-new-mppt-charge-regulators" rel="noopener">Matching solar modules to MPPT charge controllers</a>. Your own controller and panel datasheets remain the authority for your installation.</p></div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/battery-bank-calculator/">Battery bank calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/solar-charge-controller-calculator/">Solar charge controller calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li>
+<li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li>
+<li><a href="/generator-runtime-calculator/">Generator runtime calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 31 December 2026</div>
+</div></footer>
+<script src="/i18n.js" defer></script>
+</body>
+</html>
