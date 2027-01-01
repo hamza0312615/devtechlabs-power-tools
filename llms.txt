@@ -1,0 +1,18 @@
+# DevTech Labs Power Calculators
+
+> Free calculators by DevTech Labs (founder: Muhammad Hamza). No sign-up; calculations run in the browser.
+
+## Pages
+- https://power.devtechlabs.xyz/
+- https://power.devtechlabs.xyz/battery-runtime-calculator/
+- https://power.devtechlabs.xyz/battery-bank-calculator/
+- https://power.devtechlabs.xyz/solar-panel-charging-time-calculator/
+- https://power.devtechlabs.xyz/inverter-size-calculator/
+- https://power.devtechlabs.xyz/12v-wire-size-calculator/
+- https://power.devtechlabs.xyz/generator-runtime-calculator/
+- https://power.devtechlabs.xyz/about/
+- https://power.devtechlabs.xyz/contact/
+- https://power.devtechlabs.xyz/privacy-policy/
+- https://power.devtechlabs.xyz/terms/
+- https://power.devtechlabs.xyz/cookie-policy/
+- https://power.devtechlabs.xyz/solar-charge-controller-calculator/
