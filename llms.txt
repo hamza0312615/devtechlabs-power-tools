@@ -16,3 +16,4 @@
 - https://power.devtechlabs.xyz/terms/
 - https://power.devtechlabs.xyz/cookie-policy/
 - https://power.devtechlabs.xyz/solar-charge-controller-calculator/
+- https://power.devtechlabs.xyz/solar-panel-tilt-calculator/

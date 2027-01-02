@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Panel Tilt Angle Calculator — by Latitude</title>
+<meta name="description" content="Best solar panel tilt angle for your latitude, winter and summer settings, roof pitch in degrees, flush-mount check and tilt-leg height. Free, no signup.">
+<link rel="canonical" href="https://power.devtechlabs.xyz/solar-panel-tilt-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0a1f3d">
+<link rel="stylesheet" href="/styles.css?v=20270101navfix">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Power">
+<meta property="og:title" content="Solar Panel Tilt Angle Calculator — by Latitude &amp; Roof Pitch">
+<meta property="og:description" content="Year-round, winter and summer tilt from latitude, plus roof pitch conversion, flush-mount verdict and tilt-leg height.">
+<meta property="og:url" content="https://power.devtechlabs.xyz/solar-panel-tilt-calculator/">
+<meta property="og:image" content="https://power.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://power.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Solar Panel Tilt Angle Calculator | DevTech Labs">
+<meta name="twitter:description" content="At 40° latitude set about 34° year-round, 55° winter, 25° summer. Check your roof pitch against it, free.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://power.devtechlabs.xyz/"},{"@type":"ListItem","position":2,"name":"Solar panel tilt calculator","item":"https://power.devtechlabs.xyz/solar-panel-tilt-calculator/"}]}
+</script>
+<script src="/app.js" defer></script>
+<script src="tilt.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>DevTech Labs Power<small>Off-grid sizing tools</small></span></a>
+<nav class="main" aria-label="Main">
+<a href="/">Home</a>
+<a href="/battery-runtime-calculator/">Battery runtime</a>
+<a href="/battery-bank-calculator/">Battery bank</a>
+<a href="/solar-panel-charging-time-calculator/">Solar charging</a>
+<a href="/solar-charge-controller-calculator/">Charge controller</a>
+<a href="/solar-panel-tilt-calculator/" aria-current="page">Panel tilt</a>
+<a href="/inverter-size-calculator/">Inverter size</a>
+<a href="/12v-wire-size-calculator/">Wire size</a>
+<a href="/generator-runtime-calculator/">Generator runtime</a>
+<a href="/about/">About</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero compact"><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> › Solar panel tilt calculator</p>
+<h1>Solar panel tilt angle calculator</h1>
+<p class="lede">Tilt rules disagree by a few degrees, so this page shows them side by side instead of pretending one number is exact — then checks your actual roof pitch against the target and works out the tilt-leg height if flush mounting falls short.</p>
+<p class="updated">Last updated 2 January 2027 · By DevTech Labs · <a href="/about/" style="color:#fff">About the author</a></p>
+</div></div>
+
+<div class="wrap tool-shell">
+<div class="callout info"><p><strong>Quick answer:</strong> at 40° latitude, set a fixed panel at about <strong>34°</strong> facing true south (the year-round rules give 33.5–35°; the classic tilt-equals-latitude rule gives 40°). Adjustable mounts use about <strong>55° in winter</strong> and <strong>25° in summer</strong>. A 6:12 roof is 26.6°, within 10° of the year-round target, so flush mounting on it loses only about 0.9% by noon geometry — no tilt legs needed for most roofs that close.</p></div>
+
+<div class="tool" id="calculator">
+<div class="tool-grid">
+<div>
+<h2 style="font-size:1.3rem">Your latitude and roof</h2>
+<div class="fields">
+<div class="field"><label for="latitude">Latitude (degrees, negative = south)</label><input id="latitude" type="number" min="-66" max="66" step="any" value="40" inputmode="decimal"><span class="hint">From any map app. Southern hemisphere: enter a negative number, e.g. −33.9 for Sydney.</span></div>
+<div class="field"><label for="goal">Goal</label>
+<select id="goal"><option value="year" selected>Year-round fixed mount</option><option value="winter">Winter-biased (off-grid worst month)</option><option value="summer">Summer-biased</option></select>
+<span class="hint">Off-grid systems are usually sized by the worst winter month, so winter bias often wins there.</span></div>
+<div class="field"><label for="roofRise">Roof pitch (rise per 12)</label><input id="roofRise" type="number" min="0" max="24" step="any" value="6" inputmode="decimal"><span class="hint">A 6:12 roof rises 6 units over 12 across. Flat ground mount: enter 0.</span></div>
+<div class="field"><label for="panelLength">Panel length along the slope</label><input id="panelLength" type="number" min="0.1" step="any" value="5.5" inputmode="decimal"><span class="hint">Long side of one panel, for the tilt-leg height.</span></div>
+<div class="field"><label for="lengthUnit">Length unit</label>
+<select id="lengthUnit"><option value="ft" selected>feet</option><option value="m">metres</option></select></div>
+</div>
+<p class="small muted">Latitude presets:</p>
+<div class="presets" role="group" aria-label="Latitude presets">
+<button type="button" class="chip" data-lat="25.8">Miami 25.8°</button>
+<button type="button" class="chip" data-lat="33.7">Islamabad 33.7°</button>
+<button type="button" class="chip" data-lat="40">40°</button>
+<button type="button" class="chip" data-lat="51.5">London 51.5°</button>
+<button type="button" class="chip" data-lat="-33.9">Sydney −33.9°</button>
+</div>
+<p style="margin-top:1rem"><button type="button" class="chip" id="copyLink">Copy link to this result</button> <span class="small muted" id="copyNote"></span></p>
+</div>
+<div class="result" aria-live="polite">
+<p class="label">Recommended tilt</p>
+<p class="big" id="resultTilt">Set about 34° tilt</p>
+<p class="sub" id="resultSub">facing true south (180°) · rules give 33.5–34.8° year-round at 40° latitude</p>
+<dl>
+<dt>Year-round rules side by side</dt><dd id="ruleRange">33.5° (Landau) · 34.8° (0.87×latitude) · 40° (classic = latitude)</dd>
+<dt>Seasonal settings</dt><dd id="seasonal">winter 55° · summer 25° practical (25° geometric)</dd>
+<dt>Your roof pitch</dt><dd id="roofDeg">26.6° — flush mount is close enough for most roofs</dd>
+<dt>Flush-mount gap</dt><dd id="gapLoss">7.6° gap · about 0.9% noon-geometry loss if mounted flush</dd>
+<dt>Tilt-leg height</dt><dd id="legHeight">rear legs about 0.7 ft taller than front legs to reach target from this roof</dd>
+<dt>Monthly noon-perpendicular tilt</dt><dd id="monthly">Jan 61° · Feb 53° · Mar 43° · Apr 31° · May 21° · Jun 17° · Jul 18° · Aug 26° · Sep 38° · Oct 50° · Nov 59° · Dec 63°</dd>
+</dl>
+<p class="note">Tilt set, now check harvest in the <a href="/solar-panel-charging-time-calculator/" style="color:#f6c66b;font-weight:700">solar charging time calculator</a>.</p>
+</div>
+</div>
+</div>
+</div>
+
+<section><div class="wrap prose">
+<h2>How to use this calculator</h2>
+<ol class="tight">
+<li><strong>Latitude</strong> is the only location input. Positive is north, negative is south; the panel faces the equator either way — true south in the northern hemisphere, true north in the southern.</li>
+<li><strong>Goal</strong> picks the target: year-round for a fixed mount you never touch, winter-biased if December decides whether your off-grid system survives, summer-biased for a seasonal cabin or cooling load.</li>
+<li><strong>Roof pitch</strong> as rise-per-12 converts to degrees and gets a flush-mount verdict, because most roof panels simply follow the roof.</li>
+<li><strong>Panel length</strong> turns the angle gap into a leg height you can measure with a tape before buying racking.</li>
+</ol>
+
+<h2>The formulas — and why they disagree</h2>
+<div class="formula">Landau: 0.76 × |latitude| + 3.1° (0.87 × |latitude| below 25°) · Annual rule: 0.87 × |latitude| · Classic: |latitude| · Winter: |latitude| + 15° · Summer: |latitude| − 15° · Roof degrees = atan(rise ÷ 12)</div>
+<p>The classic rule (tilt equals latitude) points the panel squarely at the equinox noon sun. Annual-energy rules sit a few degrees shallower because summer days are longer and sunnier, so the year total is weighted toward a flatter angle. At 40° latitude that is the difference between 40° and about 34° — both defensible, answering slightly different questions. This calculator targets the middle of the two annual rules and shows the classic figure beside it, rather than hiding the disagreement. Local cloud patterns move the true optimum by a few degrees either way; only hourly modelling against local weather data settles it exactly, and the loss curve near the optimum is flat (cosine), so a few degrees rarely matters.</p>
+<p>The monthly figures use solar declination δ = 23.44° × sin(360/365 × (284 + day of year)) and tilt = |latitude| − δ in the north, |latitude| + δ in the south, for the middle of each month. They are the noon-perpendicular angle, useful for adjustable ground mounts — not a promise that monthly adjustment beats two seasonal positions by much. It usually does not; two positions capture most of the benefit.</p>
+
+<h2>Worked examples</h2>
+<h3>Example 1 — 40° latitude, 6:12 roof (the default above)</h3>
+<p>Landau gives 0.76 × 40 + 3.1 = 33.5°, the 0.87 rule gives 34.8°, so set about <strong>34°</strong>. The 6:12 roof is atan(0.5) = 26.6°, a 7.6° gap. Cosine loss at that gap is about 0.9% at noon geometry — flush mount and spend the racking money elsewhere. If you did want the exact target on a 5.5 ft panel, rear legs would sit about 0.7 ft (8 inches) taller than the front.</p>
+<h3>Example 2 — Islamabad, 33.7° north, winter-biased off-grid</h3>
+<p>Year-round rules give 28.7–29.3°, so about 29°. But an off-grid system lives or dies in December, so the winter setting is 33.7 + 15 = <strong>48.7°</strong> facing true south — steep, which also sheds dust and rain better. Pair it with the <a href="/solar-charge-controller-calculator/">charge controller calculator</a> before wiring series strings.</p>
+<h3>Example 3 — Sydney, 33.9° south</h3>
+<p>Enter −33.9. The angles mirror the north (about 29° year-round, 48.9° winter, 18.9° summer) but the panel faces <strong>true north</strong>, and the monthly table flips: December is the flat month, June the steep one. Entering Sydney as +33.9 would give the same angles facing the wrong way — the sign matters.</p>
+<h3>Example 4 — flat roof at 51.5° (London)</h3>
+<p>Year-round target is about 43–45°. From flat (0°), a 1.7 m panel needs rear legs about 1.7 × sin(44°) ≈ <strong>1.2 m</strong> taller than the front — a tall, wind-loaded frame. That is why flat-roof arrays often compromise at 10–15° with more panels instead: check the row shading and ballast with your racking maker before copying the latitude angle onto a flat roof.</p>
+
+<h2>Best tilt angle by latitude</h2>
+<div class="table-wrap"><table>
+<caption>Solar panel tilt by latitude: year-round rules, summer and winter settings</caption>
+<thead><tr><th>Latitude</th><th>Landau</th><th>0.87 × latitude</th><th>Summer</th><th>Winter</th></tr></thead>
+<tbody>
+<tr><td>0°</td><td>0.0°</td><td>0.0°</td><td>10°</td><td>15°</td></tr>
+<tr><td>10°</td><td>8.7°</td><td>8.7°</td><td>10°</td><td>25°</td></tr>
+<tr><td>20°</td><td>17.4°</td><td>17.4°</td><td>10°</td><td>35°</td></tr>
+<tr><td>25°</td><td>22.1°</td><td>21.8°</td><td>10°</td><td>40°</td></tr>
+<tr><td>30°</td><td>25.9°</td><td>26.1°</td><td>15°</td><td>45°</td></tr>
+<tr><td>35°</td><td>29.7°</td><td>30.4°</td><td>20°</td><td>50°</td></tr>
+<tr><td>40°</td><td>33.5°</td><td>34.8°</td><td>25°</td><td>55°</td></tr>
+<tr><td>45°</td><td>37.3°</td><td>39.1°</td><td>30°</td><td>60°</td></tr>
+<tr><td>50°</td><td>41.1°</td><td>43.5°</td><td>35°</td><td>65°</td></tr>
+<tr><td>55°</td><td>44.9°</td><td>47.9°</td><td>40°</td><td>70°</td></tr>
+<tr><td>60°</td><td>48.7°</td><td>52.2°</td><td>45°</td><td>75°</td></tr>
+</tbody></table></div>
+<p class="small muted">Summer is shown with a practical 10° minimum so rain washes the glass; near the equator the geometric optimum is flatter than that, but a dead-flat panel pools water and dirt. Winter is capped at 75° — beyond that, wind load and mounting difficulty grow faster than the harvest.</p>
+
+<h2>Roof pitch to degrees</h2>
+<div class="table-wrap"><table>
+<caption>Roof pitch (rise per 12) converted to tilt degrees from horizontal</caption>
+<thead><tr><th>Pitch</th><th>Tilt</th></tr></thead>
+<tbody>
+<tr><td>0:12</td><td>0.0°</td></tr>
+<tr><td>2:12</td><td>9.5°</td></tr>
+<tr><td>3:12</td><td>14.0°</td></tr>
+<tr><td>4:12</td><td>18.4°</td></tr>
+<tr><td>5:12</td><td>22.6°</td></tr>
+<tr><td>6:12</td><td>26.6°</td></tr>
+<tr><td>7:12</td><td>30.3°</td></tr>
+<tr><td>8:12</td><td>33.7°</td></tr>
+<tr><td>10:12</td><td>39.8°</td></tr>
+<tr><td>12:12</td><td>45.0°</td></tr>
+</tbody></table></div>
+<p>If your roof pitch lands within about 10° of the target, flush mounting is normally the right call: simpler, cheaper, lower wind load. Between 10° and 20° off, tilt legs recover a few percent — worth it mainly for winter-critical off-grid. More than 20° off (a near-flat roof at high latitude, or a very steep roof near the equator) deserves a proper comparison against another roof face or a ground mount.</p>
+
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Measuring tilt from vertical.</strong> Every figure here is from horizontal, the convention racking and modelling tools use. A panel at 34° from horizontal is 56° from a wall.</li>
+<li><strong>Using magnetic south.</strong> A compass points to magnetic north, which can differ from true north by many degrees depending on location. Correct for declination or use a map/satellite view of the roof.</li>
+<li><strong>Chasing one exact degree.</strong> The rules themselves disagree by 1–6° and weather moves the optimum further. Shade, azimuth and simply having enough panel area matter more than 34° versus 36°.</li>
+<li><strong>Dead-flat near the equator.</strong> Below about 10° of tilt, rain stops washing the glass and dirt films build up. Keep the practical minimum even where the geometry says flatter.</li>
+<li><strong>Forgetting row shading on tilt legs.</strong> Steeper rows shade the row behind at low sun. Leg height is only half the layout; spacing is the other half.</li>
+</ul>
+
+<div class="callout"><strong>Planning estimate:</strong> tilt rules are starting points, not a site survey. Shade, roof structure, wind and snow load, and local building/electrical code decide the final mount. Follow the racking and panel manufacturers' instructions, and use a qualified installer for roof work.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>What is the best tilt angle for solar panels?</summary><p>For a fixed year-round mount, roughly 0.76 × latitude + 3.1° to 0.87 × latitude — about 34° at 40° latitude, 29° at 34°, 44° at 51.5° — facing the equator (true south in the northern hemisphere, true north in the southern). The classic tilt-equals-latitude rule is a few degrees steeper and also works; the loss curve near the optimum is flat.</p></details>
+<details><summary>What tilt should I use in winter and summer?</summary><p>With an adjustable mount, latitude + 15° in winter (55° at 40° latitude) and latitude − 15° in summer (25°), keeping at least about 10° so rain washes the panel. Off-grid systems that must survive December often stay winter-biased all year.</p></details>
+<details><summary>Is my roof pitch close enough for flush mounting?</summary><p>Convert the pitch: 6:12 is 26.6°, 8:12 is 33.7°, 4:12 is 18.4°. Within about 10° of your target tilt, flush mounting loses roughly 1.5% or less by noon geometry and is normally the sensible choice. The calculator above gives the verdict and leg height for your exact numbers.</p></details>
+<details><summary>Which direction should panels face in the southern hemisphere?</summary><p>True north — toward the equator. Enter latitude as a negative number and the calculator flips the facing direction and the monthly table for you. The tilt angles themselves mirror northern values at the same absolute latitude.</p></details>
+<details><summary>How much output do I lose if the tilt is wrong?</summary><p>Approximately 1 − cos(gap) at solar noon: about 0.7% at 7° off, 1.5% at 10°, 6% at 20°, 13% at 30°. Real annual loss is usually smaller than the noon figure because mornings and evenings are less sensitive. Small gaps are not worth expensive racking; large ones are.</p></details>
+<details><summary>Should I adjust tilt every month?</summary><p>Rarely worth the effort. Two seasonal positions (winter and summer) capture most of the benefit of monthly adjustment. The monthly table above is there for ground mounts with easy adjustment and for checking what a fixed angle gives up in December.</p></details>
+
+<p style="margin-top:2rem"><a class="btn btn-amber" href="/solar-panel-charging-time-calculator/">Next: how fast will these panels refill the battery? →</a></p>
+</div></section>
+<section><div class="wrap prose"><h2>Reference</h2><p>For site-specific hourly modelling with real weather data — the step beyond latitude rules — use NREL's <a href="https://pvwatts.nrel.gov/" rel="noopener">PVWatts calculator</a> and compare your roof pitch against the optimum it finds for your location. Your racking and panel datasheets remain the authority for mounting limits.</p></div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>DevTech Labs Power</h3><p>Connected off-grid sizing tools for RV, van, cabin and home-backup systems. Planning estimates only — follow manufacturer instructions and local electrical code, and use a licensed electrician for final installation.</p></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/battery-runtime-calculator/">Battery runtime calculator</a></li>
+<li><a href="/battery-bank-calculator/">Battery bank calculator</a></li>
+<li><a href="/solar-panel-charging-time-calculator/">Solar charging time calculator</a></li>
+<li><a href="/solar-charge-controller-calculator/">Solar charge controller calculator</a></li>
+<li><a href="/solar-panel-tilt-calculator/">Solar panel tilt calculator</a></li>
+<li><a href="/inverter-size-calculator/">Inverter size calculator</a></li>
+<li><a href="/12v-wire-size-calculator/">12V wire size calculator</a></li>
+<li><a href="/generator-runtime-calculator/">Generator runtime calculator</a></li></ul></div>
+<div><h3>Site</h3><ul>
+<li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<div class="legal">© 2026 DevTech Labs · Muhammad Hamza · Last updated 2 January 2027</div>
+</div></footer>
+<script src="/i18n.js?v=20270102tilt" defer></script>
+</body>
+</html>
